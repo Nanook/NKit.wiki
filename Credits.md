@@ -1,4 +1,4 @@
-NKit 2 is built on the knowledge of others that have paved the way, shared code and knowledge.
+NKit 3 is built on the knowledge of others that have paved the way, shared code and knowledge.
 
 Thanks to those that have directly helped to provide something to this project either personally or by access to code or documentation.
 

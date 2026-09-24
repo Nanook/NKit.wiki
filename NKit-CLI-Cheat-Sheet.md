@@ -19,7 +19,6 @@ The following params apply across almost all tasks:
 | `keys` | Key file path/mask/directory/archive |
 | `v` | Verify: `y`, `n`, `datLookup` |
 | `outAsDatMatch` | Rename output to matched dat entry: `y` / `n` |
-| `parallelism` | Concurrent Read/Process/Write stream depth |
 | `cfg` | Override config file. Use `n` to disable config |
 
 See [File Masks](NKit-File-Masks) for input path examples.

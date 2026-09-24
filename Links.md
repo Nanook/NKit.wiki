@@ -1,5 +1,3 @@
-# Links
-
 > All official links for the NKit and NKDS projects.
 
 ## Community

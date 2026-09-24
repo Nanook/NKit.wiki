@@ -1,4 +1,4 @@
-NKit 2 is a multiplatform (CLI + UI) disc image processor written in C#/.NET 10 (native AOT compiled). Primarily aimed at game preservation; capable of reading multiple formats, containers and archives for various systems. No .NET runtime required — download and run.
+NKit 3 is a multiplatform (CLI + UI) disc image processor written in C#/.NET 10 (native AOT compiled). Primarily aimed at game preservation; capable of reading multiple formats, containers and archives for various systems. No .NET runtime required — download and run.
 
 NKDS (NKit DataStore) extends NKit with content-addressed block storage, deduplication, compression, virtual filesystem mounting, and folder storage. See the [NKDS](NKDS) page for full details.
 
@@ -143,18 +143,19 @@ ZStandard and XZ compression supported within Zip and 7-Zip archives.
 - Images can reside in the filesystem or within archives
 - NKit scans paths/files and collates all candidates before processing
 - Split images, multi-part archives and Cue/Bin/GDI processed as single logical images
-- Configurable parallelism (concurrent Read/Process/Write streams)
+- Automatic parallel Read/Process/Write streaming (worker count self-tunes to the machine)
 - Delete source on success / skip if output exists
 
 ---
 
 ## NKit Scans
 
-- XML map of a full image (logical hybrid view of parts, layout, filesystem)
+- YAML map of a full image (logical hybrid view of parts, layout, filesystem) — saved as `<name>.nkit.yaml`
 - Container-independent (same image in ISO/WBFS/CISO/WIA/RVZ → identical scan)
 - Encryption-independent (PS3 encrypted/decrypted → same scan)
 - Useful for finding duplicates, diffs, and corruption
 - Required by Dedupe for image reconstruction
+- Older `.nkit` XML scans are still read for backwards compatibility
 
 ---
 

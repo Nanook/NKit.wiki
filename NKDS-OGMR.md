@@ -1,5 +1,3 @@
-# OGMR — One Game, Many ROMs
-
 > Store all regional variants, revisions, and language editions of each game together in a single dedicated NKDS set — maximising deduplication where it matters most.
 
 > These OGMR lists could be maintained alongside meta-cataloguing sites such as Redump, No-Intro, and Tosec — providing a community-maintained grouping layer on top of existing dat files.
@@ -102,7 +100,6 @@ The validation is built into `dat_grouper.py` itself — re-run the script at an
 Foreign-only titles that don't match any English game are flagged in a review report. An iterative process of human-verified translations builds up the mapping file over time:
 
 ```yaml
-# translations.yaml
 translations:
   'Foreign Horror Title': English Horror Title
   'Foreign Adventure Title': 'English Adventure Title: Subtitle'
@@ -146,10 +143,8 @@ For example: 3,779 Wii dat entries collapse to 1,774 unique games — meaning ea
 ### Basic OGMR import
 
 ```bash
-# Import all Wii images, routing each to its per-game set
 nkds ogmr nintendo_wii_ogmr.yaml --datastore D:\NKitData\Wii D:\WiiISOs --recursive
 
-# Use embedded single-file mode (no shards — one .nkds per game)
 nkds ogmr nintendo_wii_ogmr.yaml --datastore D:\NKitData\Wii D:\WiiISOs --recursive --shard-size 0
 ```
 
@@ -170,7 +165,6 @@ nkds ogmr nintendo_wii_ogmr.yaml --datastore D:\NKitData\Wii D:\WiiISOs --recurs
 When you point `--datastore` at a directory of per-game `.nkds` files, NKDS merges them all into one unified view:
 
 ```bash
-# Mount all per-game sets as one drive
 nkds mount --datastore D:\NKitData\Wii --mount W:\
 ```
 

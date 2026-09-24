@@ -1,5 +1,3 @@
-# File Scanning
-
 NKit has a powerful and flexible file scanner that identifies candidates for processing. This is used when specifying the `-in` parameter on the command line, `in:` in the config, or when dragging and dropping files, folders, and archives onto the UI.
 
 ## How It Works
@@ -18,7 +16,7 @@ When NKit scans for input files, it:
 
 NKit recognises the following as disc image files:
 
-`.nkit.iso`, `.nkit.gcz`, `.iso.dec`, `.dec.iso`, `.iso`, `.xiso`, `.bin`, `.raw`, `.ciso`, `.wbfs`, `.gcz`, `.gcm`, `.wia`, `.rvz`, `.wud`, `.wux`, `.nkit`, `.cso`, `.zso`, `.dax`, `.jso`, `.chd`, `.app`, `.tik`, `.cert`, `.h3`
+`.nkit.iso`, `.nkit.gcz`, `.nkit.yaml`, `.iso.dec`, `.dec.iso`, `.iso`, `.xiso`, `.bin`, `.raw`, `.ciso`, `.wbfs`, `.gcz`, `.gcm`, `.wia`, `.rvz`, `.wud`, `.wux`, `.nkit`, `.cso`, `.zso`, `.dax`, `.jso`, `.chd`, `.app`, `.tik`, `.cert`, `.h3`
 
 ### Index Extensions
 

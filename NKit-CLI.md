@@ -2,11 +2,23 @@ NKit is primarily a library with many features and options. The library uses a Y
 
 This documentation reflects how the supplied command-line app (`nkit` / `nkit.exe`) functions. Please raise an issue if the app does not conform to this documentation and it will be bug fixed or the documentation updated.
 
+## Interactive Mode
+
+Run `nkit` with no arguments (or drop a file onto the executable) to launch the interactive guided builder. It walks you through picking a task and options, then shows the equivalent command line so it doubles as a way to learn the CLI. Dropping a file pre-seeds it as the input and asks only for the remaining options.
+
+```bash
+# Launch interactive builder
+nkit
+
+# Drop a file — interactive launches with the file pre-seeded
+nkit "Super Mario World (USA).iso"
+```
+
 ---
 
 ## Setup
 
-NKit 2 releases are **native AOT binaries** — fully self-contained, single-file executables with no .NET runtime dependency. Download the appropriate archive for your platform and run directly.
+NKit 3 releases are **native AOT binaries** — fully self-contained, single-file executables with no .NET runtime dependency. Download the appropriate archive for your platform and run directly.
 
 ### Windows
 
@@ -107,7 +119,6 @@ This is a list of all input params supported by NKit. They can be set on the com
 | `resultsOut` | Results file path | — |
 | `deleteProcessed` | Delete source on successful processing + verify: `y` / `n` | `n` |
 | `skipIfCompleted` | Skip if output file already exists: `y` / `n` | `n` |
-| `parallelism` | Concurrent stream blocks (Read/Process/Write) | `4` |
 
 ### Keywords
 

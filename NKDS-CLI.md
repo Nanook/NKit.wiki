@@ -1,8 +1,18 @@
-# NKDS CLI
-
 > Command reference for the `nkds` command-line application.
 
 For core concepts and how the storage format works, see [NKDS](NKDS). For quick copy-paste examples, see the [NKDS CLI Cheat Sheet](NKDS-CLI-Cheat-Sheet).
+
+## Interactive Mode
+
+Run `nkds` with no arguments (or drop a DataStore path onto the executable) to launch the interactive guided builder. Pick a command, answer the prompts, and it shows the full equivalent command before running it.
+
+```bash
+# Launch interactive builder
+nkds
+
+# Drop a DataStore path — interactive launches with it pre-seeded
+nkds /data/nkit/wii.nkds
+```
 
 ---
 
@@ -52,10 +62,8 @@ nkds stats --datastore D:\NKitData\wii.nkds
 ### 4. Mount as a virtual drive
 
 ```bash
-# Windows
 nkds mount --datastore D:\NKitData --mount N:\
 
-# Linux
 nkds mount --datastore /data/nkit --mount /mnt/nkit
 ```
 
@@ -105,16 +113,13 @@ When no view flags are specified, the default is image + filesystem views.
 
 ## NKit Parameter Pass-Through
 
-The `add`, `ogmr`, `verify`, and `export` commands pass unrecognised options directly to the NKit engine. Any valid NKit parameter can be appended — keys, dats, verification mode, parallelism, etc.
+The `add`, `ogmr`, `verify`, and `export` commands pass unrecognised options directly to the NKit engine. Any valid NKit parameter can be appended — keys, dats, verification mode, etc.
 
 ```bash
-# Add WiiU images with keys
 nkds add --datastore D:\NKitData\wiiu.nkds D:\WiiU --recursive -keys WiiUKeys.zip
 
-# Verify against a dat
 nkds verify --datastore D:\NKitData\wii.nkds --mask *.iso -dat wii.dat -v datLookup
 
-# Export as RVZ with dat-matched renaming
 nkds export --datastore D:\NKitData\wii.nkds --mask *.iso -out C:\Temp --format rvz:zstd:19:128k:16 -dat wii.dat -outAsDatMatch y
 ```
 

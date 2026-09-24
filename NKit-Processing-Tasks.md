@@ -26,7 +26,7 @@ NKit performs various tasks when processing disc images. The following table sho
 
 ## Scan
 
-Process an entire image and output an XML NKit scan. Scans are a logical hybrid map of the image and filesystems. All scan data is exposed to the NKit engine as it processes images. They also serve as a fingerprint — as they're XML they can be compared easily to determine differences between similar images.
+Process an entire image and output a YAML NKit scan (`<name>.nkit.yaml`). Scans are a logical hybrid map of the image and filesystems. All scan data is exposed to the NKit engine as it processes images. They also serve as a fingerprint — as they're YAML they can be compared easily to determine differences between similar images.
 
 Scans are container-independent: the same image in ISO/WBFS/CISO/WIA/RVZ produces an identical scan. PS3 encrypted and decrypted versions also produce the same scan.
 

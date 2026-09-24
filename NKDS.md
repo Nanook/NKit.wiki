@@ -1,5 +1,3 @@
-# NKDS — NKit DataStore
-
 > A deduplicated game-storage and archiving format designed for efficient long-term preservation, storage optimisation, and fast access.
 
 [![NKDS Launch Video](https://img.youtube.com/vi/s1tzQhFwMS4/maxresdefault.jpg)](https://youtu.be/s1tzQhFwMS4)
@@ -16,10 +14,7 @@ NKDS is a content-addressed block store that understands what's inside disc imag
 
 **The solution:** NKDS stores it in under 3 TB — an **83% reduction**. This isn't better compression. It's filesystem-level deduplication — shared system updates, engine libraries, and textures stored once instead of thousands of times, across your entire collection.
 
-> ⚠️ **Experimental.** NKDS should be treated as experimental until any issues have been ironed out. Please:
-> - Do not delete your original source images after adding them to NKDS
-> - Keep the version of NKDS you used to create your stores, to ensure files can be extracted if needed
-> - Report any issues on [Discord](Links)
+> ⚠️ NKDS is under active development. While the storage format is stable and crash-safe, it is good practice to keep source files until you have verified stored copies with `nkds verify`. See [NKDS Data Safety](NKDS-Data-Safety) for the full picture.
 
 ---
 
@@ -204,4 +199,7 @@ These are immutable after set creation.
 - [NKDS CLI](NKDS-CLI) — Command reference and quick start
 - [NKDS CLI Cheat Sheet](NKDS-CLI-Cheat-Sheet) — Quick examples for all commands
 - [NKDS OGMR](NKDS-OGMR) — One Game Many ROMs workflow
+- [NKDS Storage Model](NKDS-Storage-Model) — How the block store, crash safety, and compaction work
+- [NKDS Data Safety](NKDS-Data-Safety) — Plain-language safety summary and what changed in v3
+- [Architecture](Architecture) — How NKit and NKDS fit together
 - [Links](Links) — All official project links
