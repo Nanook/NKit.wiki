@@ -2,7 +2,18 @@
 
 ---
 
-## Latest Release — v3.0.0
+## Latest Release — v3.0.1
+
+### Bug Fixes in v3.0.1
+
+- **PS2 NKDS VerifyFailed for mixed Mode2 CUE+BIN images** — PS2 disc images using mixed Mode2 tracks in CUE+BIN format now store and verify correctly
+- **PS2 NKDS VerifyFailed: uncovered FS gaps missed** — a stale parallel-stage FST caused newly stored gaps to be missed, producing false verification failures
+- **ISO9660 FST gap analysis regression** — directory entries resolved via the refactored `processDirectory` path were incorrectly included in gap analysis; now correctly skipped (regression from the v3 refactor)
+- **Xbox beta disc support** — adds recognition of a known XGD1 beta disc (slightly larger than standard OG discs) and a known XGD3 beta disc (same size as XGD3v0 but with different video ISO lengths) — thanks [@Deterous](https://github.com/Deterous)
+
+---
+
+## v3.0.0
 
 ### What's New in v3
 
