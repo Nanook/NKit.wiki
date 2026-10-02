@@ -53,17 +53,20 @@ The following features are currently supported.
 
 ### WiiU
 
-- Reads WUD / WUX / CDN / APP
-- Writes WUD / WUX / APP
-- File Extract for WUD / WUX / CDN / APP (Masks and Regex)
+- Reads WUD / WUX / CDN / APP / WUA (ZArchive) / Loadiine folder
+- Writes WUD / WUX / APP / WUA / Loadiine
+- File Extract for all formats (Masks and Regex)
 - Retail / Non-Retail (e.g. Dev Discs)
 - Key lookup (files / zip / keys.txt brute-force)
 - Key validation
 - Ticket / TMD Cert Validation
 - TmdApp folder source processing (multi-TMD)
+- WUA — lossless ZArchive container (code/content/meta + title.tik/tmd/cert)
+- Loadiine — decrypted folder layout (code/content/meta, no encryption)
+- Convert between all WiiU formats including WUA ↔ Loadiine ↔ AppTmd
 - File system support
 - NKit Scan Output
-- Process from archives without temp file or caching WUD / WUX
+- Process from archives without temp file or caching WUD / WUX / WUA
 - Optional Rename to matched dat item
 - Verify against dat / nkit scan
 

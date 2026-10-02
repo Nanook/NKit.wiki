@@ -52,9 +52,13 @@ WBFS and CISO support both lossless and lossy (scrubbed) modes. NKit is the firs
 
 | Read | Write To |
 |------|----------|
-| WUD / WUX / CDN / APP | WUD, WUX, APP |
+| WUD / ISO | WUD (Expand), WUX, APP, WUA, Loadiine |
+| WUX | WUD (Expand), WUX, APP, WUA, Loadiine |
+| CDN / APP / tmd folder | APP |
+| WUA (ZArchive) | APP, Loadiine, WUA |
+| Loadiine folder | APP, WUA, Loadiine |
 
-When converting to ISO (WUD), NKit uses the Expand task. CDN/APP can be converted to APP format.
+When converting to ISO (WUD), NKit uses the Expand task. CDN/APP sources can only convert to APP. WUA and Loadiine are lossy formats — the decrypted content is re-encrypted with a synthetic key, so the output is not byte-identical to the original disc. WUA ↔ Loadiine conversion is also supported.
 
 ### Dreamcast
 
@@ -145,25 +149,30 @@ Extract file systems from images. A folder is created based on the source image 
 
 ### WiiU
 
+WUD/WUX discs extract with full partition layout. APP/CDN and WUA/Loadiine sources extract the decrypted file tree:
+
 ```
-/SI
-  /02
-    title.cert
-    title.tik
-    title.tmd
-/UP0000000000000000000000000000
-  /date
-    ...
-/GM0005000000000000000000000000
-  /code
-    app.xml
-    *.rpx
-    cos.xml
-  /content
-    ...
-  /meta
-    ...
+<image-name>/
+├── SI/
+│   └── 02/
+│       ├── title.cert
+│       ├── title.tik
+│       └── title.tmd
+├── UP0000000000000000000000000000/
+│   └── <date>/
+│       └── ...
+└── GM0005000000000000000000000000/
+    ├── code/
+    │   ├── app.xml
+    │   ├── <title>.rpx
+    │   └── cos.xml
+    ├── content/
+    │   └── ...
+    └── meta/
+        └── ...
 ```
+
+WUA and Loadiine sources produce the same structure — the title's `code/`, `content/` and `meta/` folders plus the `title.tik`, `title.tmd` and `title.cert` from the SI partition.
 
 ### Xbox / Xbox 360
 

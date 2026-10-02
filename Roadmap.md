@@ -33,9 +33,9 @@ The following features are currently planned or under active development. This l
 - 3DS Support
 - Vita Support
 - Wii WAD Support
-- WiiU WUA reading and writing
+- WiiU WUA reading and writing ✅ v3.1.0
 - Xbox GOD (Games on Demand) format
-- ZArchive format
+- ZArchive format ✅ v3.1.0
 - Image building / modification (for modders)
 - BinMerge support
 - Additional disc image format reading (NRG, CCD)

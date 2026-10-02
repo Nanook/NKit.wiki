@@ -11,7 +11,7 @@ Choose the archive for your platform:
 | `NKit_CLI_<platform>.zip` | `nkit`, `nkds`, default config, fix files |
 | `NKit_UI_<platform>.zip` | `nkit-ui`, `nkds-ui`, default config, fix files |
 
-All binaries are self-contained native AOT executables. No .NET runtime required.
+All binaries are self-contained native AOT executables — CLI and UI. No .NET runtime required.
 
 ## Platform Setup
 
@@ -96,6 +96,24 @@ nkit.exe convert "Super Mario World (USA).iso" --format rvz:zstd:19:128k:16 --ou
 
 # Linux / macOS
 ./nkit convert "Super Mario World (USA).iso" --format rvz:zstd:19:128k:16 --output ~/output
+```
+
+### Convert a WiiU disc to WUA or Loadiine
+
+WUA is a compressed ZArchive container. Loadiine is a decrypted folder layout. Both are useful for emulators (Cemu) without needing the original encrypted disc.
+
+```bash
+# WUX → WUA
+nkit.exe convert "Game.wux" --format wua --keys WiiUKeys.zip --output C:\output
+
+# WUX → Loadiine folder
+nkit.exe convert "Game.wux" --format loadiine --keys WiiUKeys.zip --output C:\output
+
+# WUA → AppTmd (installable NUS package)
+nkit.exe convert "Game.wua" --format apptmd --output C:\output
+
+# Loadiine folder → AppTmd
+nkit.exe convert "GameFolder" --format apptmd --output C:\output
 ```
 
 ### Scan a folder of images

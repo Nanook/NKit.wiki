@@ -1,6 +1,6 @@
 # NKDS — User Guide
 
-> **⚠️ IMPORTANT NOTICE:** NKDS is currently in an **alpha / Proof of Concept (PoC) release**. Do not use it to persist data that is not backed up elsewhere. Currently, only **GameCube**, **Wii**, and **Wii U** are supported. More systems are coming soon.
+> **⚠️ IMPORTANT NOTICE:** NKDS is currently in an **alpha / Proof of Concept (PoC) release**. Do not use it to persist data that is not backed up elsewhere.
 
 ## What is NKDS?
 
@@ -59,7 +59,7 @@ Crucially, **deduplication happens at the internal file (filesystem) level** rat
 ### Shard
 
 The binary data file that holds the compressed blocks. A shard grows until it reaches the
-configured shard size limit (default 50 GiB), then a new one is created. Shard files are never
+configured shard size (default 50 GiB), then a new one is created. Shard files are never
 split — a block always lives entirely within one shard.
 
 ### Filesystem YAML

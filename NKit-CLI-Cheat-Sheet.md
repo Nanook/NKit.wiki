@@ -77,6 +77,19 @@ nkit -task convert -in *.wux -convert app -keys WiiUKeys.zip
 nkit -task convert -in tmd* -convert app            # CDN to APP
 ```
 
+## Convert WiiU to WUA / Loadiine
+
+WUA is a lossless ZArchive container. Loadiine is a decrypted folder layout. Both are lossy relative to the original disc (re-encrypted with a synthetic key).
+
+```bash
+nkit -task convert -in *.wud -convert wua -keys WiiUKeys.zip
+nkit -task convert -in *.wux -convert loadiine -keys WiiUKeys.zip
+nkit -task convert -in *.wua -convert loadiine      # WUA → Loadiine
+nkit -task convert -in loadiinefolder -convert wua  # Loadiine → WUA
+nkit -task convert -in *.wua -convert app           # WUA → APP
+nkit -task convert -in loadiinefolder -convert app  # Loadiine → APP
+```
+
 ## Convert ISO9660 to CSO/ZSO
 
 ```bash

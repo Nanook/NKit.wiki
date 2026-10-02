@@ -96,7 +96,7 @@ This is a list of all input params supported by NKit. They can be set on the com
 
 | Name | Description |
 |------|-------------|
-| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `ciso`, `app`, `deciso`) |
+| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `wua`, `loadiine`, `apptmd`, `ciso`, `app`, `deciso`) |
 | `fixInfo` | Path to fix YAML (system-specific repair data) |
 | `fixFiles` | Path to directory of recovery/fix files |
 | `extract` | File mask or regex for Extract task filtering |
