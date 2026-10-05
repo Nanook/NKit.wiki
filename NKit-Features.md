@@ -19,7 +19,7 @@ The following features are currently supported.
 
 - Retail / Non-Retail (e.g. System images / Action Replay) / Customs
 - Reads ISO / GCM / CISO / WBFS (+ split) / ISO.DEC / WIA / RVZ / NKit (ISO / GCZ)
-- Writes Lossless ISO / CISO / WBFS / RVZ (ZStandard / LZMA/2 / Uncompressed)
+- Writes Lossless ISO / CISO / WBFS / RVZ (ZStandard / LZMA/2 / Uncompressed) / NKit ISO (`nkitiso`)
 - Writes Lossy (Regular) CISO / WBFS
 - File Extract for all formats (Masks and Regex)
 - Fix region hacks / Unscrub reordered files
