@@ -14,13 +14,12 @@ NKit performs various tasks when processing disc images. The following table sho
 | Sega CD | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
 | CD-i | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
 | PC Engine | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Xbox / Xbox 360 | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
+| Xbox / Xbox 360 | ✅ | ✅ | ✅ | ✅ | ❌ | — | ✅ | ✅ |
 | Default / ISO9660 | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
 
 **Notes:**
 - Convert is available for all systems (CSO/ZSO for ISO9660 systems, XISO for Xbox, full format matrix for GC/Wii/WiiU)
 - Dedupe (NKDS) creates the `.nkds` DataStore format used by the NKDS apps. Can also be triggered via `nkit -task dedupe` or `nkds add`.
-- ConvertSwap performs bidirectional conversion: compressed → expand, uncompressed → convert
 
 ---
 
@@ -52,11 +51,11 @@ WBFS and CISO support both lossless and lossy (scrubbed) modes. NKit is the firs
 
 | Read | Write To |
 |------|----------|
-| WUD / ISO | WUD (Expand), WUX, APP, WUA, Loadiine |
-| WUX | WUD (Expand), WUX, APP, WUA, Loadiine |
-| CDN / APP / tmd folder | APP |
-| WUA (ZArchive) | APP, Loadiine, WUA |
-| Loadiine folder | APP, WUA, Loadiine |
+| WUD / ISO | WUD (Expand), WUX, apptmd, WUA, Loadiine |
+| WUX | WUD (Expand), WUX, apptmd, WUA, Loadiine |
+| CDN / APP / tmd folder | apptmd |
+| WUA (ZArchive) | apptmd, Loadiine, WUA |
+| Loadiine folder | apptmd, WUA, Loadiine |
 
 When converting to ISO (WUD), NKit uses the Expand task. CDN/APP sources can only convert to APP. WUA and Loadiine are lossy formats — the decrypted content is re-encrypted with a synthetic key, so the output is not byte-identical to the original disc. WUA ↔ Loadiine conversion is also supported.
 
@@ -78,16 +77,6 @@ Convert between Redump (CUE+BIN) ↔ Tosec (GDI) — including from CHD and Redu
 ### Xbox / Xbox 360
 
 - XISO reading and conversion
-
----
-
-## ConvertSwap
-
-Bidirectional smart conversion:
-- If input is compressed (RVZ, WBFS, CISO, WUX, CSO, ZSO) → expands to full format (ISO/WUD)
-- If input is uncompressed (ISO, WUD) → converts to configured compressed format
-
-Useful for the clone-and-rename workflow where a single app toggles between compressed and expanded formats.
 
 ---
 
@@ -235,7 +224,7 @@ Non-contiguous / interleaved files are supported (unique to NKit — other IRD t
 
 ### Xbox / Xbox 360
 
-Rebuild XISO to full ISO format.
+XISO extraction only. Fix is not implemented.
 
 ---
 

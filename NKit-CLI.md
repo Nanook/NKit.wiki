@@ -88,15 +88,15 @@ This is a list of all input params supported by NKit. They can be set on the com
 |------|-------------|---------|
 | `out` | Output path. Filenames calculated from processed files | Source path |
 | `tmp` | Temp path. Written here first, moved to `out` on completion | Source path |
-| `r` | Recursive `in` path search: `y` / `n` | `n` |
-| `arc` | Search inside archives for images: `y` / `n` | `n` |
+| `r` | Scan input folders recursively. (Switch — presence enables.) | — |
+| `arc` | Search inside archives for images: `y` / `n` | `y` |
 | `v` | Verify: `y`, `n`, `datLookup` | `y` |
 
 ### Task-Specific Parameters
 
 | Name | Description |
 |------|-------------|
-| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `wua`, `loadiine`, `app`, `nkitiso`, `ciso`, `deciso`). `nkit.iso` is accepted as an alias for `nkitiso`. |
+| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `wua`, `loadiine`, `apptmd`, `nkitiso`, `ciso`, `deciso`). `nkit.iso` is accepted as an alias for `nkitiso`. |
 | `fixInfo` | Path to fix YAML (system-specific repair data) |
 | `fixFiles` | Path to directory of recovery/fix files |
 | `extract` | File mask or regex for Extract task filtering |
@@ -108,17 +108,21 @@ This is a list of all input params supported by NKit. They can be set on the com
 | `system` | Limit scanning to specified system | All |
 | `keys` | Path/mask to key files, folder, or archive | — |
 | `dat` | Path/mask to dat files (supports archive masks) | — |
-| `outAsDatMatch` | Rename output to matched dat entry: `y` / `n` | `n` |
-| `baseInPath` | Base path for unrecognised images | — |
-| `scanOut` | Save path for NKit scan files | — |
-| `scanIn` | Path to load scans (for verify/dedupe) | — |
-| `consoleLevel` | Console output: `none`, `info`, `detail`, `error`, `debug` | `info` |
-| `logOutLevel` | Log file detail level | `info` |
-| `logOut` | Log file path | — |
+| `dat-match` | Rename output to matched dat entry: `y` / `n` | `n` |
+| `dats-redump` | Folder/archive of Redump dat collection (auto-selected per system) | — |
+| `dats-nointro` | Folder/archive of No-Intro dat collection (auto-selected per system) | — |
+| `dats-tosec` | Folder/archive of TOSEC dat collection (auto-selected per system) | — |
+| `base-in` | Base path for unrecognised images | — |
+| `scan-out` | Save path for NKit scan files | — |
+| `scan-in` | Path to load scans (for verify/dedupe) | — |
+| `scan-format` | Scan output format: `Xml`, `YamlCompact`, `YamlVerbose` | `YamlCompact` |
+| `console-level` | Console output: `none`, `info`, `detail`, `error`, `debug` | `info` |
+| `log-level` | Log file detail level | `info` |
+| `log` | Log file path | — |
 | `results` | Enable per-image result logging: `y` / `n` | `n` |
-| `resultsOut` | Results file path | — |
-| `deleteProcessed` | Delete source on successful processing + verify: `y` / `n` | `n` |
-| `skipIfCompleted` | Skip if output file already exists: `y` / `n` | `n` |
+| `results-out` | Results file path | — |
+| `delete-processed` | Delete source on successful processing + verify: `y` / `n` | `n` |
+| `skip-if-completed` | Skip if output file already exists: `y` / `n` | `n` |
 
 ### Keywords
 

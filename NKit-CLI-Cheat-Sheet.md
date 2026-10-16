@@ -13,12 +13,15 @@ The following params apply across almost all tasks:
 | `in` | Input file, folder, archive, or mask. Bare CLI args (not `-name value`) are treated as input paths |
 | `out` | Output directory. Defaults to the input file's path |
 | `tmp` | Temp path. Files written here first, moved to `out` on completion |
-| `r` | Recursive input search: `y` / `n` |
+| `r` | Recursive input search. (Switch — no value needed.) |
 | `arc` | Search inside archives: `y` / `n` |
 | `dat` | Dat file path/mask (supports archive masks) |
+| `dats-redump` | Folder/archive of Redump dat collection (auto-selected per system) |
+| `dats-nointro` | Folder/archive of No-Intro dat collection (auto-selected per system) |
+| `dats-tosec` | Folder/archive of TOSEC dat collection (auto-selected per system) |
 | `keys` | Key file path/mask/directory/archive |
 | `v` | Verify: `y`, `n`, `datLookup` |
-| `outAsDatMatch` | Rename output to matched dat entry: `y` / `n` |
+| `dat-match` | Rename output to matched dat entry: `y` / `n` |
 | `cfg` | Override config file. Use `n` to disable config |
 
 See [File Masks](NKit-File-Masks) for input path examples.
@@ -69,12 +72,12 @@ nkit -task convert -in *.wud -convert wux -keys WiiUKeys.zip -v y
 wuxconvert *.wud                                    # bundled clone app
 ```
 
-## Convert WiiU to APP
+## Convert WiiU to apptmd
 
 ```bash
-nkit -task convert -in *.wud -convert app -keys WiiUKeys.zip
-nkit -task convert -in *.wux -convert app -keys WiiUKeys.zip
-nkit -task convert -in tmd* -convert app            # CDN to APP
+nkit -task convert -in *.wud -convert apptmd -keys WiiUKeys.zip
+nkit -task convert -in *.wux -convert apptmd -keys WiiUKeys.zip
+nkit -task convert -in tmd* -convert apptmd            # CDN to apptmd
 ```
 
 ## Convert WiiU to WUA / Loadiine
@@ -86,8 +89,8 @@ nkit -task convert -in *.wud -convert wua -keys WiiUKeys.zip
 nkit -task convert -in *.wux -convert loadiine -keys WiiUKeys.zip
 nkit -task convert -in *.wua -convert loadiine      # WUA → Loadiine
 nkit -task convert -in loadiinefolder -convert wua  # Loadiine → WUA
-nkit -task convert -in *.wua -convert app           # WUA → APP
-nkit -task convert -in loadiinefolder -convert app  # Loadiine → APP
+nkit -task convert -in *.wua -convert apptmd           # WUA → apptmd
+nkit -task convert -in loadiinefolder -convert apptmd  # Loadiine → apptmd
 ```
 
 ## Convert ISO9660 to CSO/ZSO
@@ -119,14 +122,6 @@ nkit -task expand -in *.rvz                         # RVZ → ISO
 nkit -task expand -in *.wux -keys WiiUKeys.zip      # WUX → WUD
 nkit -task expand -in *.ciso -cfg n                 # CISO → ISO
 rvzconvert *.rvz                                    # clone app expands compressed formats
-```
-
-## ConvertSwap (bidirectional)
-
-```bash
-nkit -task convertSwap -in *.iso                    # uncompressed → convert
-nkit -task convertSwap -in *.rvz                    # compressed → expand
-rvzconvert *.iso *.rvz                              # clone app handles both directions
 ```
 
 ## Scan

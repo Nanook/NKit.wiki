@@ -50,7 +50,7 @@ Areas:
 
 **Compact mode** (default for scan task output): includes area/section structure and file paths but omits per-section detail.
 
-**Verbose mode** (`--scan-format verbose`): includes full per-section CRC data for forensic comparison.
+**Verbose mode** (`--scan-format YamlVerbose`): includes full per-section CRC data for forensic comparison.
 
 ---
 
@@ -64,7 +64,7 @@ nkit.exe scan "Super Mario World (USA).iso" --scan-out D:\Scans
 ./nkit scan ~/roms --recursive --scan-out ~/scans
 
 # Scan with verbose output
-./nkit scan game.iso --scan-out ./scans --scan-format verbose
+./nkit scan game.iso --scan-out ./scans --scan-format YamlVerbose
 ```
 
 Output file: `<image-name>.nkit.yaml` in the scan output directory.
@@ -80,7 +80,7 @@ Scans feed into the NKit verification chain. When a scan exists for an image, NK
 ./nkit verify game.rvz --scan-in ~/scans
 ```
 
-The verification chain (in order of preference): `InChecksums → InScanCompare → DatLookup → ScanCompare`. See [NKit Verify](NKit-Verify) for details.
+The verification chain (in order of preference): `InChecksums → DatMatch → ScanCompare → DatLookup → NoVerify`. See [NKit Verify](NKit-Verify) for details.
 
 ---
 
