@@ -25,6 +25,7 @@ Thanks to those that have directly helped to provide something to this project e
 - Osupka - *Wii Ultimate Unscrubber code*
 - ppltoast - *Testing and info*
 - Red_Meryl - *Ps3dec code*
+- sardoklemson - *NKDS testing and bug reports*
 - ToeKnee - *Testing*
 - Whovian9369 - *Discord Bot admin / Systems advice / testing*
 - Wiimm - *WIT (Wiimms ISO Tools) code*
