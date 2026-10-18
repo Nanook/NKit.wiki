@@ -96,7 +96,7 @@ This is a list of all input params supported by NKit. They can be set on the com
 
 | Name | Description |
 |------|-------------|
-| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `wua`, `loadiine`, `apptmd`, `nkitiso`, `ciso`, `deciso`). `nkit.iso` is accepted as an alias for `nkitiso`. |
+| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `wua`, `loadiine`, `apptmd`, `nkitiso`, `ciso`, `deciso`). `nkit.iso` is accepted as an alias for `nkitiso`. For systems with separate image and index formats (WiiU, PS1/PS2, Dreamcast), use `imageFormat/indexFormat` — e.g. `wux/wua` keeps the disc image as WUX while producing a WUA index, `wux/loadiine` for a Loadiine folder index. Default WiiU: `wux/app`. |
 | `fixInfo` | Path to fix YAML (system-specific repair data) |
 | `fixFiles` | Path to directory of recovery/fix files |
 | `extract` | File mask or regex for Extract task filtering |
