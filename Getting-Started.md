@@ -11,13 +11,13 @@ Choose the archive for your platform:
 | `NKit_CLI_<platform>.zip` | `nkit`, `nkds`, default config, fix files |
 | `NKit_UI_<platform>.zip` | `nkit-ui`, `nkds-ui`, default config, fix files |
 
-All binaries are self-contained native AOT executables — CLI and UI. No .NET runtime required.
+All binaries are self-contained native AOT executables - CLI and UI. No .NET runtime required.
 
 ## Platform Setup
 
 ### Windows
 
-Extract the zip. On first run Windows SmartScreen may show "Windows protected your PC" — click **More info → Run anyway**. This is a common false positive for unsigned native AOT executables; the builds are automated and clean.
+Extract the zip. On first run Windows SmartScreen may show "Windows protected your PC" - click **More info → Run anyway**. This is a common false positive for unsigned native AOT executables; the builds are automated and clean.
 
 ### Linux
 
@@ -30,16 +30,26 @@ If you see a glibc version error, download the legacy build instead (supports gl
 
 ### macOS
 
-Remove the quarantine attribute before running:
+**CLI build** - remove the quarantine attribute before running:
 
 ```bash
-xattr -d com.apple.quarantine nkit nkds nkit-ui nkds-ui
-chmod +x nkit nkds nkit-ui nkds-ui
+xattr -d com.apple.quarantine nkit nkds
+chmod +x nkit nkds
 ```
+
+**UI build** - the zip contains `NKit.app`, `NKDS.app`, two sign helper scripts, and config yaml files. Run the helpers once to ad-hoc sign the bundles:
+
+```bash
+# Double-click these in Finder, or run from Terminal:
+./RunMeToSignNKit.command
+./RunMeToSignNKDS.command
+```
+
+If macOS still blocks them after signing, go to **System Settings → Privacy & Security** and click **Open Anyway** for each app.
 
 ---
 
-## First Run — Config Setup
+## First Run - Config Setup
 
 Both `nkit` and `nkds` set up your config directory automatically on first run:
 
@@ -78,7 +88,7 @@ The easiest way to get started is the interactive builder. Just run the app with
 # Launch interactive mode
 ./nkit
 
-# Or drop a file onto the executable — it pre-seeds as input
+# Or drop a file onto the executable - it pre-seeds as input
 ./nkit "Super Mario World (USA).iso"
 ```
 
@@ -86,7 +96,7 @@ The builder walks you through picking a task and options, then shows the equival
 
 ---
 
-## Quick Start — Common Tasks
+## Quick Start - Common Tasks
 
 ### Convert a disc image to RVZ
 
@@ -119,7 +129,7 @@ nkit.exe convert "GameFolder" --format apptmd --output C:\output
 ### Scan a folder of images
 
 ```bash
-# Windows — scan all ISOs recursively
+# Windows - scan all ISOs recursively
 nkit.exe scan D:\Roms --recursive --scan-out D:\Scans
 
 # Linux
@@ -148,12 +158,12 @@ nkit.exe extract "Wii Sports (USA).iso" --output ./extracted --mask *.dol
 
 ---
 
-## Quick Start — NKDS DataStore
+## Quick Start - NKDS DataStore
 
 ### Create a set and add images
 
 ```bash
-# Windows — create a 'wii' set and add images
+# Windows - create a 'wii' set and add images
 nkds.exe create --datastore D:\NKitData wii
 nkds.exe add --datastore D:\NKitData\wii.nkds D:\WiiISOs --recursive
 
@@ -191,10 +201,10 @@ nkds.exe stats --datastore D:\NKitData\wii.nkds
 NKit uses a YAML config file (`nkit.yaml`) for defaults. Edit it to set your preferred output paths, dat locations, and per-system settings.
 
 Key config variables:
-- `$configPath$` — your config directory
-- `$system$` — current system name (lowercase: `wii`, `wiiu`, `ps3`, …)
-- `$task$` — current task (lowercase: `convert`, `scan`, …)
-- `$date$` — current date as `yyyymmdd`
+- `$configPath$` - your config directory
+- `$system$` - current system name (lowercase: `wii`, `wiiu`, `ps3`, …)
+- `$task$` - current task (lowercase: `convert`, `scan`, …)
+- `$date$` - current date as `yyyymmdd`
 
 Example: point keys at your config directory:
 ```yaml
@@ -208,8 +218,8 @@ See [NKit CLI](NKit-CLI) for the full parameter reference.
 
 ## Next Steps
 
-- [NKit Processing Tasks](NKit-Processing-Tasks) — what each task does
-- [NKit CLI](NKit-CLI) — full parameter reference
-- [NKDS](NKDS) — DataStore concepts and workflows
-- [NKDS CLI](NKDS-CLI) — full NKDS command reference
-- [NKDS OGMR](NKDS-OGMR) — per-game set workflow for maximum deduplication
+- [NKit Processing Tasks](NKit-Processing-Tasks) - what each task does
+- [NKit CLI](NKit-CLI) - full parameter reference
+- [NKDS](NKDS) - DataStore concepts and workflows
+- [NKDS CLI](NKDS-CLI) - full NKDS command reference
+- [NKDS OGMR](NKDS-OGMR) - per-game set workflow for maximum deduplication
