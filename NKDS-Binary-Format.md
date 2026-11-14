@@ -1,4 +1,4 @@
-# NKitDataStore — Technical Reference
+# NKitDataStore - Technical Reference
 
 ## Overview
 
@@ -97,7 +97,7 @@ A zstd-compressed section containing:
 - **OffsetRecords**: byte offset, size, type, block key lists
 - **BlockLocations**: dictionary mapping each BlockKey → (FileId, Offset, Size) in the shard
 
-This section is self-contained — it has everything needed to read an image's blocks without
+This section is self-contained - it has everything needed to read an image's blocks without
 loading the global Block_Index. This enables fast per-image loading during mount/read operations.
 
 ### Block_Index (global)
@@ -138,7 +138,7 @@ Version(2 BE) + EntryCount(4 BE) + NextDeltaOffset(8 BE) + CompressedSize(8 BE) 
 Followed by `byte[CompressedSize]` of zstd-compressed entry data (28-byte entries, same layout
 as the main Block_Index). Deltas form a reverse linked list via `NextDeltaOffset`.
 
-Compaction retains all entries — block removal is handled by per-image BlockLocations, not by
+Compaction retains all entries - block removal is handled by per-image BlockLocations, not by
 the global Block_Index.
 
 ---
@@ -175,7 +175,7 @@ The schema is documented here for reference.
 Schema version `0.1.0` is packed into a 64-bit SQLite INTEGER:
 `(major << 32) | (minor << 16) | revision` → `0x0000000000010000`.
 
-### `info` — Set configuration (1 row)
+### `info` - Set configuration (1 row)
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -188,7 +188,7 @@ Schema version `0.1.0` is packed into a 64-bit SQLite INTEGER:
 `max_offset_blocks = 336` was chosen because it fills exactly one 4 KiB SQLite page when the
 12-byte hash BLOB array is serialised, giving optimal page utilisation.
 
-### `image` — One row per stored disc image
+### `image` - One row per stored disc image
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -203,8 +203,8 @@ Schema version `0.1.0` is packed into a 64-bit SQLite INTEGER:
 | `rollback_offset` | INTEGER | Shard byte offset at write completion (NULL until committed) |
 
 Two indexes accelerate the most frequent lookups:
-- `idx_image_crc32` on `(crc32)` — fast existence check during dedupe
-- `idx_image_crc32_xxhash_name` on `(crc32, xxhash64, name)` — composite lookup used during
+- `idx_image_crc32` on `(crc32)` - fast existence check during dedupe
+- `idx_image_crc32_xxhash_name` on `(crc32, xxhash64, name)` - composite lookup used during
   verify and DataStore open
 
 `rollback_file_id` and `rollback_offset` record the shard state **after** all blocks for the image
@@ -212,7 +212,7 @@ have been written to disk. They are set by `UpdateImageMetadata` at write comple
 start. Querying the maximum `image.id` and reading its rollback columns gives the exact truncation
 point needed to cleanse a partial write left behind by a crash during a subsequent image.
 
-**`system_id` values** (`System` enum — NULL stored when unknown):
+**`system_id` values** (`System` enum - NULL stored when unknown):
 
 | Value | System | Value | System |
 |-------|--------|-------|--------|
@@ -257,7 +257,7 @@ reconstructs them transparently on read, storing only the clean payload.
 `ON DELETE CASCADE` means deleting an image row automatically removes all its areas (and offsets,
 via the same cascade on the offset table).
 
-### `offset` — Block map for a segment of an image
+### `offset` - Block map for a segment of an image
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -279,16 +279,16 @@ lookups go through the composite index; the rowid is not used directly.
 | 1 | `File` | Standard file data |
 | 2 | `FormatData` | Format-specific structural metadata (partition headers, volume descriptors) |
 | 3 | `FileSystem` | Filesystem tables and metadata |
-| 4 | `BlockPadding` | Stride-only padding — excluded from `ImageReadStream` reads |
+| 4 | `BlockPadding` | Stride-only padding - excluded from `ImageReadStream` reads |
 | 5 | `NJunk` | NKit algorithmically generated junk (no shard bytes) |
 | 6 | `XFiller` | Xbox verifiable random filler (no shard bytes) |
 
-**`blocks` encoding** — Each 12 bytes is `[xxhash64: 8 bytes LE][crc32: 4 bytes LE]`. A single
+**`blocks` encoding** - Each 12 bytes is `[xxhash64: 8 bytes LE][crc32: 4 bytes LE]`. A single
 `offset` row can reference up to `max_offset_blocks` blocks, so a 64 KiB block size with 336
-references covers 21 MiB per row — large enough for any realistic contiguous file in one row while
+references covers 21 MiB per row - large enough for any realistic contiguous file in one row while
 keeping blob sizes page-aligned.
 
-**Virtual data** — Segments that are algorithmically reconstructable (`NJunk`, `XFiller`, or
+**Virtual data** - Segments that are algorithmically reconstructable (`NJunk`, `XFiller`, or
 `Other` verifiable data) are stored with an empty `blocks` BLOB and a `type_id` that identifies
 the generation algorithm. No shard bytes are consumed for these segments.
 
@@ -297,10 +297,10 @@ all rows with the same `(image_id, offset_start)` are concatenated in `offset` o
 a continuous file stream.
 
 Two indexes support efficient access patterns:
-- `idx_offset_image_sorted` on `(image_id, offset)` — sequential scan in image order
-- `idx_offset_file` on `(image_id, offset_start)` — grouping all chunks of a single file
+- `idx_offset_image_sorted` on `(image_id, offset)` - sequential scan in image order
+- `idx_offset_file` on `(image_id, offset_start)` - grouping all chunks of a single file
 
-### `file` — Auxiliary files stored in shard data
+### `file` - Auxiliary files stored in shard data
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -318,7 +318,7 @@ Auxiliary files such as `filesystem.yaml` are written directly to the shard bina
 data by using **negative offsets** in the `offset` table, which ensures they are never mixed with
 logical image content during reads.
 
-### `block` — Content-addressed block index
+### `block` - Content-addressed block index
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -328,7 +328,7 @@ logical image content during reads.
 | `size` | INTEGER | Stored (compressed) size in bytes |
 
 Declared `WITHOUT ROWID`. The 12-byte BLOB is the B-tree key, so a lookup by hash requires a
-single B-tree descent with no secondary page fetch — optimal for the dedupe hot path.
+single B-tree descent with no secondary page fetch - optimal for the dedupe hot path.
 
 The two-hash design serves two purposes:
 - **xxHash-64** is extremely fast (single-pass SIMD on modern CPUs); it is the first filter
@@ -339,7 +339,7 @@ The two-hash design serves two purposes:
 
 ## Shard Files
 
-Shard files are raw binary files with no internal structure — they are a flat stream of
+Shard files are raw binary files with no internal structure - they are a flat stream of
 variable-length compressed block payloads, one immediately after the next.
 
 `ShardFileManager` manages shard lifecycle:
@@ -352,8 +352,8 @@ variable-length compressed block payloads, one immediately after the next.
   per shard, per `ShardFileManager` instance. Reads use per-shard locks from a parallel
   `ConcurrentDictionary<int, object>` to avoid `FileStream.Seek`/`Read` interleaving.
   Pre-opening all existing shards at construction time amortises `FileStream` creation cost.
-- **Write buffer**: `max(256 KiB, block_size)` — covers a full block in one kernel call.
-- **Read buffer**: `max(64 KiB, block_size)` — matches the typical block size.
+- **Write buffer**: `max(256 KiB, block_size)` - covers a full block in one kernel call.
+- **Read buffer**: `max(64 KiB, block_size)` - matches the typical block size.
 - **Rollback**: `RollbackToSize(fileId, targetSize)` truncates the current shard and resets the
   size counter. Used when dedupe detects a block already exists after it was written but before
   the block table was updated.
@@ -370,7 +370,7 @@ The write path for a single image:
 3. `ImageWriteStream` accumulates incoming bytes into 64 KiB (or `block_size`) chunks.
 4. For each complete chunk:
    a. Compute xxHash-64 and CRC-32 of the uncompressed data.
-   b. Look up the `BlockKey` in the `block` table — if found, record the existing shard location
+   b. Look up the `BlockKey` in the `block` table - if found, record the existing shard location
       in the `offset` record and move on (zero extra shard bytes).
    c. If not found: compress with Zstandard. If the compressed payload + 1 prefix byte is
       smaller than the original, store compressed; otherwise store raw. Write to the current
@@ -381,10 +381,10 @@ The write path for a single image:
    writes the final `size`, `crc32`, `xxhash64`, `rollback_file_id`, and `rollback_offset`.
 7. The transaction is committed.
 
-**Compression selection** — `BlockCompressor` tries each codec in preference order. A compressed
+**Compression selection** - `BlockCompressor` tries each codec in preference order. A compressed
 result is only accepted when `compressed_size + 1 < original_size`. The extra byte is the
 compression-type prefix stored before the payload in the shard. Uncompressed blocks are stored
-**without** the prefix byte — there is no byte overhead for incompressible data.
+**without** the prefix byte - there is no byte overhead for incompressible data.
 
 ---
 
@@ -400,15 +400,15 @@ compression-type prefix stored before the payload in the shard. Uncompressed blo
   reads without loading the global Block_Index.
 - **Cumulative prefix sums** over the offset list are computed at construction time, enabling
   O(log N) binary search to locate the offset record for any given stream position.
-- **Run read-ahead** — blocks within a single `offset` record were written contiguously to the
+- **Run read-ahead** - blocks within a single `offset` record were written contiguously to the
   shard during dedupe. `ReadBlockRun` detects this locality by resolving shard locations for
   consecutive blocks from the per-image BlockLocations cache, then issues one large I/O call
   covering the entire contiguous run. This converts many small random reads into one sequential
   I/O operation.
-- **Per-stream decompression buffer** — each `ImageReadStream` allocates its own `_decompressionBuffer`
+- **Per-stream decompression buffer** - each `ImageReadStream` allocates its own `_decompressionBuffer`
   equal to `block_size`. Concurrent streams on the same `ImageReader` never share decompression
   state, so no locking is needed during the decompress step.
-- **Block cache** — the last decompressed block is cached in `_currentBlockData`. Re-reads of the
+- **Block cache** - the last decompressed block is cached in `_currentBlockData`. Re-reads of the
   same block (e.g., seeks within a 64 KiB window) avoid redundant decompression.
 
 ### Aux Block Resolution
@@ -418,7 +418,7 @@ implements a two-tier resolution chain:
 1. Try the primary image's blocks (via per-image BlockLocations)
 2. Fall back to the aux image reader (which has its own BlockLocations from the aux set)
 
-This is transparent to the mount/read layer — the `ImageBuilder` base class uses `IBlockProvider`
+This is transparent to the mount/read layer - the `ImageBuilder` base class uses `IBlockProvider`
 which handles the primary→aux fallback automatically.
 
 ---
@@ -453,17 +453,17 @@ The format is generated and parsed without any external YAML library (AOT-safe).
 
 | Concern | Mechanism |
 |---------|-----------|
-| Block lookup (read) | Per-image BlockLocations dictionary — O(1) hash lookup, no global index load |
-| Block lookup (dedupe/write) | Global Block_Index with sectioned zstd — binary search within decompressed section |
-| Image metadata access | Image_Directory loaded once on open — O(1) by image ID |
-| Per-image section load | Single zstd decompress per section — only loaded when image is accessed |
-| Sequential image read | Run read-ahead via contiguous shard detection — one I/O per block run |
+| Block lookup (read) | Per-image BlockLocations dictionary - O(1) hash lookup, no global index load |
+| Block lookup (dedupe/write) | Global Block_Index with sectioned zstd - binary search within decompressed section |
+| Image metadata access | Image_Directory loaded once on open - O(1) by image ID |
+| Per-image section load | Single zstd decompress per section - only loaded when image is accessed |
+| Sequential image read | Run read-ahead via contiguous shard detection - one I/O per block run |
 | Random seek within image | O(log N) binary search over pre-computed cumulative prefix sums |
 | Concurrent VFS reads | Per-stream decompression buffers; per-shard read locks; no global lock |
 | Incompressible data | Stored uncompressed with zero prefix-byte overhead |
-| Algorithmically reproducible data | Zero shard bytes — virtual `offset` rows only |
+| Algorithmically reproducible data | Zero shard bytes - virtual `offset` rows only |
 | Shard rotation | No-spillover: block never split across two shards |
 | Crash recovery (embedded format) | NKDS footer detection; two-file layout left intact on crash |
 | Crash recovery (write failure) | `rollback_file_id`/`rollback_offset` marks the safe truncation point |
 | Filesystem YAML loading | Lazy-loaded on demand via LRU cache (no eager loading during mount) |
-| Stats calculation | Per-image BlockLocations used for block sizes — no global index load required |
+| Stats calculation | Per-image BlockLocations used for block sizes - no global index load required |

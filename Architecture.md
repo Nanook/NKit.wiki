@@ -10,11 +10,11 @@
 
 NKit processes disc images as a **forward-reading stream**. It never seeks backwards in the source, which means it can read directly from RAR, ZIP, 7-Zip, and GZip archives without extracting them first. No temp files, no double the disk space, no waiting.
 
-This is achieved with a `BufferStream` layer — a cache-backed forward-only stream that sits between the archive reader and the format decoders. If a decoder needs to re-read a region it already passed, the cache serves it without going back to the source.
+This is achieved with a `BufferStream` layer - a cache-backed forward-only stream that sits between the archive reader and the format decoders. If a decoder needs to re-read a region it already passed, the cache serves it without going back to the source.
 
 ### 2. Filesystem parsed up front and frozen before parallel processing
 
-When NKit reaches a filesystem area in a disc image (the region containing the game's internal files), it **parses the entire filesystem before emitting any data from that area**. This is done as a forward-looking peek — the read cursor does not advance — so subsequent sequential reads are served from cache.
+When NKit reaches a filesystem area in a disc image (the region containing the game's internal files), it **parses the entire filesystem before emitting any data from that area**. This is done as a forward-looking peek - the read cursor does not advance - so subsequent sequential reads are served from cache.
 
 Once parsed, the filesystem view is frozen and published as an immutable snapshot (`AreaFileSystemView`). The parallel processing workers read from this frozen snapshot. There is no locking on reads, no risk of the filesystem changing mid-process.
 
@@ -28,20 +28,20 @@ Every NKit task runs sections of the disc image through four stages:
 Input (serial) → PreProcess (serial) → Process (parallel) → Output (serial, ordered)
 ```
 
-- **Input** reads one section at a time from the source image, drives the area state machine, and queues sections for preprocessing. Single-threaded — the source stream has exactly one reader.
+- **Input** reads one section at a time from the source image, drives the area state machine, and queues sections for preprocessing. Single-threaded - the source stream has exactly one reader.
 - **PreProcess** handles per-section setup that must run in order: decryption decisions, filesystem marker discovery, file-list population from the frozen snapshot.
-- **Process** is where the CPU-heavy work happens — format conversion, extraction, scanning, CRC computation, compression. This runs on N workers in parallel.
-- **Output** collects completed sections back into source order and writes them. Single-threaded — the output stream has exactly one writer.
+- **Process** is where the CPU-heavy work happens - format conversion, extraction, scanning, CRC computation, compression. This runs on N workers in parallel.
+- **Output** collects completed sections back into source order and writes them. Single-threaded - the output stream has exactly one writer.
 
 The key invariant: because the filesystem is frozen before Process begins, all parallel workers read stable data. Because Output is serial and ordered, the result is always deterministic.
 
 ### 4. Content-addressed storage with no trust assumptions
 
-NKDS uses `(XxHash64, CRC32)` as the block identity — approximately 96 bits of collision resistance. Every block read from the store is verified against its stored key before being returned. If the bytes don't match, the read fails loudly rather than silently returning corrupt data.
+NKDS uses `(XxHash64, CRC32)` as the block identity - approximately 96 bits of collision resistance. Every block read from the store is verified against its stored key before being returned. If the bytes don't match, the read fails loudly rather than silently returning corrupt data.
 
 ### 5. AOT-safe, no reflection
 
-All NKit binaries are compiled with .NET Native AOT — no JIT, no runtime, single self-contained executable. This means no reflection anywhere in the read/write/parse path, no runtime code generation, and no external serialisation libraries for I/O. All binary format parsing is hand-written with explicit endian helpers.
+All NKit binaries are compiled with .NET Native AOT - no JIT, no runtime, single self-contained executable. This means no reflection anywhere in the read/write/parse path, no runtime code generation, and no external serialisation libraries for I/O. All binary format parsing is hand-written with explicit endian helpers.
 
 ### 6. Explicit endianness everywhere
 
@@ -104,7 +104,7 @@ Taking `nkit convert game.rvz --format iso` as an example:
    The format container (RVZ, ISO, CHD, archive) is detected separately
 
 3. Container decode
-   The RVZ decoder wraps the source stream as an IAsIso — a transparent
+   The RVZ decoder wraps the source stream as an IAsIso - a transparent
    layer that presents the compressed RVZ as a raw ISO stream to the reader above
 
 4. IImage reader
@@ -158,7 +158,7 @@ Taking `nkds add --datastore /data/wii.nkds game.rvz` as an example:
    (emulator, file system, export target)
 ```
 
-The reconstructed image is byte-identical to the original — not "close enough", exactly the same.
+The reconstructed image is byte-identical to the original - not "close enough", exactly the same.
 
 ---
 
@@ -171,7 +171,7 @@ NKDS mounts a virtual drive using:
 
 The VFS layer translates filesystem operations (open, read, readdir) into NKDS block reads. Multiple view modes let you see the store as image files, as browsable disc contents, or both simultaneously.
 
-The mount and the DataStore session are independent instances — a session (used by the UI to list/manage images) and a mount (used by emulators) hold separate handles to the same set. This lets you browse and add images in the UI while an emulator is actively reading from the mount. The session close path always unmounts first and waits for the mount host thread to finish before disposing — so closing the UI never leaves a stale mount.
+The mount and the DataStore session are independent instances - a session (used by the UI to list/manage images) and a mount (used by emulators) hold separate handles to the same set. This lets you browse and add images in the UI while an emulator is actively reading from the mount. The session close path always unmounts first and waits for the mount host thread to finish before disposing - so closing the UI never leaves a stale mount.
 
 ---
 
@@ -194,8 +194,8 @@ NKit uses a YAML config file (`nkit.yaml`) for defaults. Configuration paths sup
 
 ## Further Reading
 
-- [NKit Processing Tasks](NKit-Processing-Tasks) — What each task does
-- [NKDS Storage Model](NKDS-Storage-Model) — Deep dive into the block store
-- [NKit CLI](NKit-CLI) — Full parameter reference
-- [NKDS CLI](NKDS-CLI) — DataStore command reference
-- [Developer Guide](Developer-Guide) — Embedding NKit and NKDS in your own project
+- [NKit Processing Tasks](NKit-Processing-Tasks) - What each task does
+- [NKDS Storage Model](NKDS-Storage-Model) - Deep dive into the block store
+- [NKit CLI](NKit-CLI) - Full parameter reference
+- [NKDS CLI](NKDS-CLI) - DataStore command reference
+- [Developer Guide](Developer-Guide) - Embedding NKit and NKDS in your own project

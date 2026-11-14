@@ -16,8 +16,8 @@ Code contributions: open a Pull Request against the `main` branch.
 | Tool | Version | Notes |
 |------|---------|-------|
 | .NET SDK | 10.0+ | [dot.net/download](https://dot.net/download) |
-| Visual Studio 2022+ or Rider | — | Or any editor that supports `.slnx` |
-| Docker (optional) | — | Required for legacy Linux builds only |
+| Visual Studio 2022+ or Rider | - | Or any editor that supports `.slnx` |
+| Docker (optional) | - | Required for legacy Linux builds only |
 
 ---
 
@@ -29,7 +29,7 @@ Code contributions: open a Pull Request against the `main` branch.
 dotnet build NKit.slnx
 ```
 
-> **Note:** `NKit.UI` and `NKDS.UI` may show Avalonia NuGet warnings — this is a pre-existing issue that does not affect the core libraries or CLI apps.
+> **Note:** `NKit.UI` and `NKDS.UI` may show Avalonia NuGet warnings - this is a pre-existing issue that does not affect the core libraries or CLI apps.
 
 ### Release AOT builds
 
@@ -62,7 +62,7 @@ dotnet build NKit.Tests/NKit.Tests.csproj -f net10.0 -c Debug --nologo
 & $exe -notrait "Area=Full" -notrait "Speed=Slow"
 ```
 
-**Linux (via Docker — same container as builds):**
+**Linux (via Docker - same container as builds):**
 ```bash
 wsl -d Ubuntu-22.04 -- bash -lc "cd /mnt/path/to/NKit && bash build/test.sh"
 ```
@@ -78,7 +78,7 @@ bash build/test.sh --full
 ### Specific test class
 
 ```powershell
-# Windows — run one class
+# Windows - run one class
 $exe = "NKit.Tests/bin/Debug/net10.0/NKit.Tests.exe"
 & $exe -method "*CliParserTests*"
 ```
@@ -102,9 +102,9 @@ bash build/test.sh --trait "Group=ImageReading"
 
 ## Code Conventions
 
-- **No reflection** in any format I/O or processing path — all code must be AOT-safe
-- **Explicit endianness** — use `ReadUInt32B/L` helpers, never raw `BitConverter`
-- **Forward-reading streams** — format readers must not seek backwards in sources
+- **No reflection** in any format I/O or processing path - all code must be AOT-safe
+- **Explicit endianness** - use `ReadUInt32B/L` helpers, never raw `BitConverter`
+- **Forward-reading streams** - format readers must not seek backwards in sources
 - `#nullable disable` in test projects; `enable` in library code
 - Match surrounding style; avoid reformatting unrelated code in a PR
 
@@ -112,9 +112,9 @@ bash build/test.sh --trait "Group=ImageReading"
 
 ## Pull Request Guidelines
 
-1. Keep PRs focused — one logical change per PR
+1. Keep PRs focused - one logical change per PR
 2. Add tests for new behaviour; regression tests for bug fixes
-3. Run the fast unit-test gate before submitting — PRs with failing tests won't be merged
+3. Run the fast unit-test gate before submitting - PRs with failing tests won't be merged
 4. Describe what the change does and why in the PR description
 5. Reference the relevant GitHub Issue if applicable
 
@@ -144,5 +144,5 @@ See [Architecture](Architecture) for how the libraries fit together.
 
 ## Related
 
-- [Architecture](Architecture) — design principles and library structure
-- [Developer Guide](Developer-Guide) — embedding NKit/NKDS in your own project
+- [Architecture](Architecture) - design principles and library structure
+- [Developer Guide](Developer-Guide) - embedding NKit/NKDS in your own project

@@ -10,7 +10,7 @@ Run `nkds` with no arguments (or drop a DataStore path onto the executable) to l
 # Launch interactive builder
 nkds
 
-# Drop a DataStore path — interactive launches with it pre-seeded
+# Drop a DataStore path - interactive launches with it pre-seeded
 nkds /data/nkit/wii.nkds
 ```
 
@@ -20,20 +20,20 @@ nkds /data/nkit/wii.nkds
 
 | Command | Alias | Description |
 |---------|-------|-------------|
-| `create` | — | Create a new set |
-| `add` | — | Import disc images (runs full NKit dedupe pipeline) |
-| `adddir` | — | Store directory contents directly (bypasses NKit pipeline) |
-| `ogmr` | — | Batch import with per-game routing via regex YAML |
+| `create` | - | Create a new set |
+| `add` | - | Import disc images (runs full NKit dedupe pipeline) |
+| `adddir` | - | Store directory contents directly (bypasses NKit pipeline) |
+| `ogmr` | - | Batch import with per-game routing via regex YAML |
 | `list` | `ls` | List stored images |
 | `remove` | `rm` | Soft-delete images (data preserved until compact) |
-| `restore` | — | Restore previously soft-deleted images |
+| `restore` | - | Restore previously soft-deleted images |
 | `compact` | `cp` | Fast-compact the index (default) or full-compact shards (`--full`) |
-| `rollback` | — | Revert a set to a previous image state |
+| `rollback` | - | Revert a set to a previous image state |
 | `verify` | `vfy` | Verify stored image integrity |
-| `export` | — | Export images (expand or convert to any format) |
-| `sets` | — | List all sets in a DataStore |
-| `stats` | — | Storage statistics |
-| `mount` | — | Mount as a virtual filesystem drive |
+| `export` | - | Export images (expand or convert to any format) |
+| `sets` | - | List all sets in a DataStore |
+| `stats` | - | Storage statistics |
+| `mount` | - | Mount as a virtual filesystem drive |
 
 ---
 
@@ -82,14 +82,14 @@ Your emulator sees regular ISOs. No extraction needed.
 | `--config, -cfg` | Path to an NKit YAML config file |
 | `--recursive, -r` | Scan input folders recursively (add, ogmr) |
 | `--no-archives` | Skip scanning inside archives (add, ogmr) |
-| `--full` | Shard compaction (compact command) — permanently reclaims disk space |
+| `--full` | Shard compaction (compact command) - permanently reclaims disk space |
 | `--shard-size, -ss` | Max shard file size for new sets (default 50 GiB, `0` = embedded) |
 | `--block-size, -bs` | Deduplication block size for new sets (default 64 KiB) |
 
 ### DataStore path behaviour
 
-- `--datastore D:\NKitData\wii.nkds` — operations scoped to the `wii` set only
-- `--datastore D:\NKitData` — operations apply to all sets in the directory
+- `--datastore D:\NKitData\wii.nkds` - operations scoped to the `wii` set only
+- `--datastore D:\NKitData` - operations apply to all sets in the directory
 
 ---
 
@@ -97,13 +97,13 @@ Your emulator sees regular ISOs. No extraction needed.
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `--mount, -m` | — | Mount point (drive letter on Windows, directory on Linux) |
-| `-i` | — | Show images as files |
-| `-fs` | — | Show disc filesystem as folders |
-| `-s` | — | Show system entries (headers, filesystem.yaml) |
+| `--mount, -m` | - | Mount point (drive letter on Windows, directory on Linux) |
+| `-i` | - | Show images as files |
+| `-fs` | - | Show disc filesystem as folders |
+| `-s` | - | Show system entries (headers, filesystem.yaml) |
 | `-u` | off | Enable write operations (rename/delete from file explorer) |
-| `--uid` | — | Owner UID for mounted files (Linux only) |
-| `--gid` | — | Owner GID for mounted files (Linux only) |
+| `--uid` | - | Owner UID for mounted files (Linux only) |
+| `--gid` | - | Owner GID for mounted files (Linux only) |
 | `--allow-other` | off | Allow other users to access the mount (Linux only) |
 
 When no view flags are specified, the default is image + filesystem views.
@@ -114,7 +114,7 @@ When no view flags are specified, the default is image + filesystem views.
 
 ## NKit Parameter Pass-Through
 
-The `add`, `ogmr`, `verify`, and `export` commands pass unrecognised options directly to the NKit engine. Any valid NKit parameter can be appended — keys, dats, verification mode, etc.
+The `add`, `ogmr`, `verify`, and `export` commands pass unrecognised options directly to the NKit engine. Any valid NKit parameter can be appended - keys, dats, verification mode, etc.
 
 ```bash
 nkds add --datastore D:\NKitData\wiiu.nkds D:\WiiU --recursive -keys WiiUKeys.zip
@@ -152,6 +152,6 @@ Examples: `50GiB`, `10GB`, `64KiB`, `0` (embedded mode)
 | 2 | Command line parse error (unknown command, missing required option) |
 
 **Scripting notes:**
-- Exit code 1 covers all failure cases — a `VerifyFailed` on `nkds add` or `nkds export`, an exception during processing, or any image that could not be imported/exported
+- Exit code 1 covers all failure cases - a `VerifyFailed` on `nkds add` or `nkds export`, an exception during processing, or any image that could not be imported/exported
 - Interactive mode cancellation (user pressed Cancel) returns 0
-- For robust scripting, check the console output as well as the exit code — the specific failure reason is always printed before exit
+- For robust scripting, check the console output as well as the exit code - the specific failure reason is always printed before exit

@@ -13,7 +13,7 @@ The following params apply across almost all tasks:
 | `in` | Input file, folder, archive, or mask. Bare CLI args (not `-name value`) are treated as input paths |
 | `out` | Output directory. Defaults to the input file's path |
 | `tmp` | Temp path. Files written here first, moved to `out` on completion |
-| `r` | Recursive input search. (Switch — no value needed.) |
+| `r` | Recursive input search. (Switch - no value needed.) |
 | `arc` | Search inside archives: `y` / `n` |
 | `dat` | Dat file path/mask (supports archive masks) |
 | `dats-redump` | Folder/archive of Redump dat collection (auto-selected per system) |
@@ -41,10 +41,10 @@ See [File Masks](NKit-File-Masks) for input path examples.
 | `v` | | `y` | Verify output matches source |
 
 **Format string options:**
-- `rvz` or `rvz:zstd` — Zstandard level 19 (default)
-- `rvz:zstd:19:128k:16` — Full specification
-- `rvz:lzma:9:128k:16` — LZMA compression
-- `rvz:none:128k:16` — No compression
+- `rvz` or `rvz:zstd` - Zstandard level 19 (default)
+- `rvz:zstd:19:128k:16` - Full specification
+- `rvz:lzma:9:128k:16` - LZMA compression
+- `rvz:none:128k:16` - No compression
 - Level: 1–21 for Zstd, 1–9 for LZMA
 - Block size: `32k` / `64k` / `128k` (default) / `256k` / `512k` / `1m` / `2m`
 
@@ -179,10 +179,10 @@ nkit -task fix -in * -r y -fixInfo $appPath$/fix/fix_$system$.yaml -fixFiles dir
 ## FixExtract (create recovery files)
 
 ```bash
-# GameCube / Wii — extract fix files
+# GameCube / Wii - extract fix files
 nkit -task fixExtract -in *.iso -fixInfo $appPath$/fix_$system$.yaml
 
-# PS3 — create IRD
+# PS3 - create IRD
 nkit -task fixExtract -in *.iso -fixInfo fix/fix_ps3.yaml -out fix/ps3
 ```
 

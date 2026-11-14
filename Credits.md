@@ -32,4 +32,4 @@ Thanks to those that have directly helped to provide something to this project e
 
 Plus everyone involved in the game preservation community and the members of the [NKit Discord](Links) who have tested, reported bugs, and provided feedback over the years.
 
-Apologies if I've missed anyone — it's been nearly 10 years and many people have helped along the way. If you'd like to be added or removed from this list, let me know on Discord.
+Apologies if I've missed anyone - it's been nearly 10 years and many people have helped along the way. If you'd like to be added or removed from this list, let me know on Discord.

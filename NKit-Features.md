@@ -1,4 +1,4 @@
-NKit 3 is a multiplatform (CLI + UI) disc image processor written in C#/.NET 10 (native AOT compiled). Primarily aimed at game preservation; capable of reading multiple formats, containers and archives for various systems. No .NET runtime required — download and run.
+NKit 3 is a multiplatform (CLI + UI) disc image processor written in C#/.NET 10 (native AOT compiled). Primarily aimed at game preservation; capable of reading multiple formats, containers and archives for various systems. No .NET runtime required - download and run.
 
 NKDS (NKit DataStore) extends NKit with content-addressed block storage, deduplication, compression, virtual filesystem mounting, and folder storage. See the [NKDS](NKDS) page for full details.
 
@@ -61,8 +61,8 @@ The following features are currently supported.
 - Key validation
 - Ticket / TMD Cert Validation
 - TmdApp folder source processing (multi-TMD)
-- WUA — lossless ZArchive container (code/content/meta + title.tik/tmd/cert)
-- Loadiine — decrypted folder layout (code/content/meta, no encryption)
+- WUA - lossless ZArchive container (code/content/meta + title.tik/tmd/cert)
+- Loadiine - decrypted folder layout (code/content/meta, no encryption)
 - Convert between all WiiU formats. Single-file (WUD/WUX) can convert to any format; index-based (WUA/Loadiine/APP) convert between each other but not back to a single-file encrypted disc image
 - File system support
 - NKit Scan Output
@@ -106,7 +106,7 @@ The following features are currently supported.
 - Reads XISO
 - File Extract (Masks and Regex)
 - File system support (XISO filesystem)
-- Fix — rebuild XISO to ISO
+- Fix - rebuild XISO to ISO
 - Dedupe and recreate images
 - NKit Scan Output
 - Process from archives without temp file or caching
@@ -132,9 +132,9 @@ NKit is a forward-reading processor. Where possible, images are processed from a
 | Format | Split | Multi-Volume | Solid |
 |--------|:-----:|:------------:|:-----:|
 | Rar (1-5) | ✅ | ✅ | ✅ |
-| Zip / ZipX | ✅ | ✅ | — |
-| 7-Zip | ✅ | — | ✅ |
-| GZip | ✅ | — | — |
+| Zip / ZipX | ✅ | ✅ | - |
+| 7-Zip | ✅ | - | ✅ |
+| GZip | ✅ | - | - |
 
 ZStandard and XZ compression supported within Zip and 7-Zip archives.
 
@@ -153,7 +153,7 @@ ZStandard and XZ compression supported within Zip and 7-Zip archives.
 
 ## NKit Scans
 
-- YAML map of a full image (logical hybrid view of parts, layout, filesystem) — saved as `<name>.nkit.yaml`
+- YAML map of a full image (logical hybrid view of parts, layout, filesystem) - saved as `<name>.nkit.yaml`
 - Container-independent (same image in ISO/WBFS/CISO/WIA/RVZ → identical scan)
 - Encryption-independent (PS3 encrypted/decrypted → same scan)
 - Useful for finding duplicates, diffs, and corruption
@@ -186,7 +186,7 @@ See the [Verify](NKit-Verify) page for detailed information.
 
 - `.key` (binary), `.dkey` (ASCII), `.keys` / `keys.txt` (multi-key text files)
 - Side-by-side key lookup (imagename.key/dkey)
-- Brute-force key matching (WiiU, PS3) — tries all cached keys automatically
+- Brute-force key matching (WiiU, PS3) - tries all cached keys automatically
 
 ---
 
@@ -204,4 +204,4 @@ Processed image results can be logged to a file where each line holds informatio
 | Linux | x64, ARM64 | `chmod +x` then run. Legacy builds for older glibc. |
 | macOS | Apple Silicon, Intel | Remove quarantine attribute on first run. |
 
-All releases are native AOT binaries — fully self-contained, no .NET runtime installation required.
+All releases are native AOT binaries - fully self-contained, no .NET runtime installation required.

@@ -8,19 +8,19 @@ status: active
 
 # NkFs Binary Filesystem Format
 
-> Compact binary representation of filesystem trees — fixed-size entries with O(1) lookup, inspired by GameCube/Wii FST.
+> Compact binary representation of filesystem trees - fixed-size entries with O(1) lookup, inspired by GameCube/Wii FST.
 
 ## Overview
 
 NkFs is the binary format used to represent filesystem trees within NKDS image metadata. It replaces the variable-length YAML text format (`filesystem.yaml` via `FsYaml`) with a fixed-size binary format. Produces smaller output than UTF-8 YAML for non-trivial trees (100+ entries).
 
 Key characteristics:
-- **12-byte fixed entries** — O(1) index-based lookup
-- **Flat navigation** — No in-memory tree built; traversal via parent/next-entry indices
-- **Big-endian** — Matches GC/Wii FST convention
-- **Directory name deduplication** — Shared names reference same string table offset
-- **Multi-extent file support** — Non-contiguous files via entry chaining
-- **Round-trip fidelity** — Bidirectional conversion with FsYaml
+- **12-byte fixed entries** - O(1) index-based lookup
+- **Flat navigation** - No in-memory tree built; traversal via parent/next-entry indices
+- **Big-endian** - Matches GC/Wii FST convention
+- **Directory name deduplication** - Shared names reference same string table offset
+- **Multi-extent file support** - Non-contiguous files via entry chaining
+- **Round-trip fidelity** - Bidirectional conversion with FsYaml
 
 ## Binary Layout
 
@@ -56,7 +56,7 @@ String table offset = `12 + EntryCount × 12` (computed, not stored in header).
 | Offset | Size | Type | Field | Description |
 |--------|------|------|-------|-------------|
 | 0x00 | 4 | uint32 | FlagsAndNameOffset | High 3 bits = Flags, low 29 bits = NameOffset (×2 for byte offset) |
-| 0x04 | 8 | varies | — | File: ImageOffset (int64). Directory: ParentIndex (int32) + NextEntryIndex (int32) |
+| 0x04 | 8 | varies | - | File: ImageOffset (int64). Directory: ParentIndex (int32) + NextEntryIndex (int32) |
 
 ### Flags (bits 31–29)
 
@@ -177,7 +177,7 @@ Total logical size = sum of all extent sizes.
 
 ### Backward Compatibility
 
-Readers unaware of bit 5 see each extent as an independent file with the same name — degraded but non-crashing interpretation.
+Readers unaware of bit 5 see each extent as an independent file with the same name - degraded but non-crashing interpretation.
 
 ## Related
 

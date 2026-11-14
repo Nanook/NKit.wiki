@@ -8,11 +8,11 @@
 
 ## What is NKDS?
 
-NKDS is a content-addressed block store that understands what's inside disc images — not just raw bytes — and uses that knowledge for massive space savings. It builds on NKit's processing engine to provide a modern, mountable data store for game collections and archival workflows.
+NKDS is a content-addressed block store that understands what's inside disc images - not just raw bytes - and uses that knowledge for massive space savings. It builds on NKit's processing engine to provide a modern, mountable data store for game collections and archival workflows.
 
 **The problem:** A full Wii set is ~16 TB. Compressed to RVZ that's still ~6 TB.
 
-**The solution:** NKDS stores it in under 3 TB — an **83% reduction**. This isn't better compression. It's filesystem-level deduplication — shared system updates, engine libraries, and textures stored once instead of thousands of times, across your entire collection.
+**The solution:** NKDS stores it in under 3 TB - an **83% reduction**. This isn't better compression. It's filesystem-level deduplication - shared system updates, engine libraries, and textures stored once instead of thousands of times, across your entire collection.
 
 > ⚠️ NKDS is under active development. While the storage format is stable and crash-safe, it is good practice to keep source files until you have verified stored copies with `nkds verify`. See [NKDS Data Safety](NKDS-Data-Safety) for the full picture.
 
@@ -22,7 +22,7 @@ NKDS is a content-addressed block store that understands what's inside disc imag
 
 | App | Type | Description |
 |-----|------|-------------|
-| `nkds` / `nkds.exe` | CLI | DataStore management — see [NKDS CLI](NKDS-CLI) |
+| `nkds` / `nkds.exe` | CLI | DataStore management - see [NKDS CLI](NKDS-CLI) |
 | `nkds-ui` / `nkds-ui.exe` | GUI (Avalonia) | Full visual interface with storage analysis, dat verification, per-image stats |
 
 NKDS sets can also be created via NKit directly using `nkit -task dedupe`.
@@ -33,16 +33,16 @@ The **GUI** includes additional features not available via the CLI, such as dat 
 
 ## Key Features
 
-- **~80% space savings** — Deduplication + Zstandard compression
-- **Mountable virtual drive** — Emulators see regular ISOs, no extraction needed (Dokan/FUSE)
-- **Byte-perfect reconstruction** — Every image verifiable, no data loss
-- **Crash-safe** — Dual-header atomic commits, automatic recovery from power loss
-- **Flexible storage** — Single-file (portable per-game) or multi-file (scalable to hundreds of TB)
-- **Any source format** — ISO, RVZ, WBFS, WUX, CHD, archives — NKDS reads them all
-- **Multiple workflows** — Use `nkds` / `nkds-ui` directly, or use NKit's dedupe task (`nkit -task dedupe`) to create and populate NKDS sets
-- **Folder storage** — Store non-disc content too (MAME sets, versioned ROM collections)
-- **Export on demand** — Reconstruct to any format directly from the store
-- **Sequential I/O** — Performs well over SMB/NFS network shares
+- **~80% space savings** - Deduplication + Zstandard compression
+- **Mountable virtual drive** - Emulators see regular ISOs, no extraction needed (Dokan/FUSE)
+- **Byte-perfect reconstruction** - Every image verifiable, no data loss
+- **Crash-safe** - Dual-header atomic commits, automatic recovery from power loss
+- **Flexible storage** - Single-file (portable per-game) or multi-file (scalable to hundreds of TB)
+- **Any source format** - ISO, RVZ, WBFS, WUX, CHD, archives - NKDS reads them all
+- **Multiple workflows** - Use `nkds` / `nkds-ui` directly, or use NKit's dedupe task (`nkit -task dedupe`) to create and populate NKDS sets
+- **Folder storage** - Store non-disc content too (MAME sets, versioned ROM collections)
+- **Export on demand** - Reconstruct to any format directly from the store
+- **Sequential I/O** - Performs well over SMB/NFS network shares
 
 ---
 
@@ -63,11 +63,11 @@ D:\NKitData\
 
 ### Set
 
-A named collection of images stored together. Images within a set deduplicate against each other — keep related images in the same set for best results.
+A named collection of images stored together. Images within a set deduplicate against each other - keep related images in the same set for best results.
 
 ### Image
 
-A single stored disc image or folder. Disc images are deconstructed at the filesystem level — internal files are chunked into blocks with deduplication and Zstandard compression.
+A single stored disc image or folder. Disc images are deconstructed at the filesystem level - internal files are chunked into blocks with deduplication and Zstandard compression.
 
 ### Block
 
@@ -92,7 +92,7 @@ Binary data files holding compressed blocks. A shard grows until it reaches the 
 
 ## How Deduplication Works
 
-Take 4 versions of the same game — Europe, USA, Japan, and a revision. Each is 1 GB.
+Take 4 versions of the same game - Europe, USA, Japan, and a revision. Each is 1 GB.
 
 - ~10% of each image is truly unique (region-specific text, assets)
 - ~90% is shared (engine, libraries, textures, system files)
@@ -101,7 +101,7 @@ Traditional compression stores all 4 GB separately. NKDS stores the shared 900 M
 
 On top of that, NKit identifies filler data and encryption that can be perfectly recreated on demand. Only truly irreplaceable data gets stored. Then it compresses everything.
 
-Scale that across thousands of games sharing system updates, SDK libraries, and media files — that's where the 80%+ savings come from.
+Scale that across thousands of games sharing system updates, SDK libraries, and media files - that's where the 80%+ savings come from.
 
 ---
 
@@ -149,9 +149,9 @@ If `wii.aux.nkds` exists in the DataStore directory, update partition blocks are
 
 NKDS uses a non-destructive deletion workflow:
 
-1. **Remove** — Flags images as deleted. Data remains in shards. Images disappear from list/mount.
-2. **Restore** — Reverses a remove (only before compact).
-3. **Compact** — Two modes:
+1. **Remove** - Flags images as deleted. Data remains in shards. Images disappear from list/mount.
+2. **Restore** - Reverses a remove (only before compact).
+3. **Compact** - Two modes:
    - **Fast compact** (default): Rebuilds the index only. Shard files never touched. Completes in seconds. Orphaned blocks remain until full compact.
    - **Full compact** (`--full`): Rewrites shards to permanently delete block data for removed images and reclaim disk space.
 
@@ -163,7 +163,7 @@ NKDS uses a non-destructive deletion workflow:
 
 - Dual-header atomic commit protocol
 - Append-only semantics (no in-place modification)
-- Sequential shard compaction with progress tracking (v3.2+) — processes one shard at a time with explicit recovery state
+- Sequential shard compaction with progress tracking (v3.2+) - processes one shard at a time with explicit recovery state
 - Copy-on-write for shard compaction with temp file validation before replacement
 - Automatic recovery from interrupted operations
 
@@ -193,16 +193,16 @@ These are immutable after set creation.
 
 ## Dependencies
 
-- **GrindCore** — XXHash64, CRC32, Zstandard compression (statically linked in AOT builds)
+- **GrindCore** - XXHash64, CRC32, Zstandard compression (statically linked in AOT builds)
 
 ---
 
 ## Further Reading
 
-- [NKDS CLI](NKDS-CLI) — Command reference and quick start
-- [NKDS CLI Cheat Sheet](NKDS-CLI-Cheat-Sheet) — Quick examples for all commands
-- [NKDS OGMR](NKDS-OGMR) — One Game Many ROMs workflow
-- [NKDS Storage Model](NKDS-Storage-Model) — How the block store, crash safety, and compaction work
-- [NKDS Data Safety](NKDS-Data-Safety) — Plain-language safety summary and what changed in v3
-- [Architecture](Architecture) — How NKit and NKDS fit together
-- [Links](Links) — All official project links
+- [NKDS CLI](NKDS-CLI) - Command reference and quick start
+- [NKDS CLI Cheat Sheet](NKDS-CLI-Cheat-Sheet) - Quick examples for all commands
+- [NKDS OGMR](NKDS-OGMR) - One Game Many ROMs workflow
+- [NKDS Storage Model](NKDS-Storage-Model) - How the block store, crash safety, and compaction work
+- [NKDS Data Safety](NKDS-Data-Safety) - Plain-language safety summary and what changed in v3
+- [Architecture](Architecture) - How NKit and NKDS fit together
+- [Links](Links) - All official project links

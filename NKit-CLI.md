@@ -10,7 +10,7 @@ Run `nkit` with no arguments (or drop a file onto the executable) to launch the 
 # Launch interactive builder
 nkit
 
-# Drop a file — interactive launches with the file pre-seeded
+# Drop a file - interactive launches with the file pre-seeded
 nkit "Super Mario World (USA).iso"
 ```
 
@@ -18,12 +18,12 @@ nkit "Super Mario World (USA).iso"
 
 ## Setup
 
-NKit 3 releases are **native AOT binaries** — fully self-contained, single-file executables with no .NET runtime dependency. Download the appropriate archive for your platform and run directly.
+NKit 3 releases are **native AOT binaries** - fully self-contained, single-file executables with no .NET runtime dependency. Download the appropriate archive for your platform and run directly.
 
 ### Windows
 
 1. Download the Windows release archive and extract it
-2. On first run, Windows SmartScreen may show "Windows protected your PC" — click **More info** → **Run anyway**
+2. On first run, Windows SmartScreen may show "Windows protected your PC" - click **More info** → **Run anyway**
 3. That's it. No runtime installation needed.
 
 ### Linux
@@ -88,7 +88,7 @@ This is a list of all input params supported by NKit. They can be set on the com
 |------|-------------|---------|
 | `out` | Output path. Filenames calculated from processed files | Source path |
 | `tmp` | Temp path. Written here first, moved to `out` on completion | Source path |
-| `r` | Scan input folders recursively. (Switch — presence enables.) | — |
+| `r` | Scan input folders recursively. (Switch - presence enables.) | - |
 | `arc` | Search inside archives for images: `y` / `n` | `y` |
 | `v` | Verify: `y`, `n`, `datLookup` | `y` |
 
@@ -96,7 +96,7 @@ This is a list of all input params supported by NKit. They can be set on the com
 
 | Name | Description |
 |------|-------------|
-| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `wua`, `loadiine`, `apptmd`, `nkitiso`, `ciso`, `deciso`). `nkit.iso` is accepted as an alias for `nkitiso`. For systems with separate image and index formats (WiiU, PS1/PS2, Dreamcast), use `imageFormat/indexFormat` — e.g. `wux/wua` keeps the disc image as WUX while producing a WUA index, `wux/loadiine` for a Loadiine folder index. Default WiiU: `wux/app`. |
+| `convert` | Target format string (e.g. `rvz:zstd:19:128k:16`, `wbfs`, `wux`, `wua`, `loadiine`, `apptmd`, `nkitiso`, `ciso`, `deciso`). `nkit.iso` is accepted as an alias for `nkitiso`. For systems with separate image and index formats (WiiU, PS1/PS2, Dreamcast), use `imageFormat/indexFormat` - e.g. `wux/wua` keeps the disc image as WUX while producing a WUA index, `wux/loadiine` for a Loadiine folder index. Default WiiU: `wux/app`. |
 | `fixInfo` | Path to fix YAML (system-specific repair data) |
 | `fixFiles` | Path to directory of recovery/fix files |
 | `extract` | File mask or regex for Extract task filtering |
@@ -106,21 +106,21 @@ This is a list of all input params supported by NKit. They can be set on the com
 | Name | Description | Default |
 |------|-------------|---------|
 | `system` | Limit scanning to specified system | All |
-| `keys` | Path/mask to key files, folder, or archive | — |
-| `dat` | Path/mask to dat files (supports archive masks) | — |
+| `keys` | Path/mask to key files, folder, or archive | - |
+| `dat` | Path/mask to dat files (supports archive masks) | - |
 | `dat-match` | Rename output to matched dat entry: `y` / `n` | `n` |
-| `dats-redump` | Folder/archive of Redump dat collection (auto-selected per system) | — |
-| `dats-nointro` | Folder/archive of No-Intro dat collection (auto-selected per system) | — |
-| `dats-tosec` | Folder/archive of TOSEC dat collection (auto-selected per system) | — |
-| `base-in` | Base path for unrecognised images | — |
-| `scan-out` | Save path for NKit scan files | — |
-| `scan-in` | Path to load scans (for verify/dedupe) | — |
+| `dats-redump` | Folder/archive of Redump dat collection (auto-selected per system) | - |
+| `dats-nointro` | Folder/archive of No-Intro dat collection (auto-selected per system) | - |
+| `dats-tosec` | Folder/archive of TOSEC dat collection (auto-selected per system) | - |
+| `base-in` | Base path for unrecognised images | - |
+| `scan-out` | Save path for NKit scan files | - |
+| `scan-in` | Path to load scans (for verify/dedupe) | - |
 | `scan-format` | Scan output format: `Xml`, `YamlCompact`, `YamlVerbose` | `YamlCompact` |
 | `console-level` | Console output: `none`, `info`, `detail`, `error`, `debug` | `info` |
 | `log-level` | Log file detail level | `info` |
-| `log` | Log file path | — |
+| `log` | Log file path | - |
 | `results` | Enable per-image result logging: `y` / `n` | `n` |
-| `results-out` | Results file path | — |
+| `results-out` | Results file path | - |
 | `delete-processed` | Delete source on successful processing + verify: `y` / `n` | `n` |
 | `skip-if-completed` | Skip if output file already exists: `y` / `n` | `n` |
 
@@ -134,7 +134,7 @@ Keywords can be used in path parameters. The default config uses them to dynamic
 | `$configPath$` | Configuration directory |
 | `$userPath$` | User data directory |
 | `$task$` | Current task (lowercase) |
-| `$system$` | Current system (lowercase) — not valid for `in` or `tmp` |
+| `$system$` | Current system (lowercase) - not valid for `in` or `tmp` |
 | `$date$` | Current date as `yyyymmdd` |
 | `$timestamp$` | Current timestamp as `yyyymmddhhmmss` |
 
@@ -146,8 +146,8 @@ The config file specifies parameters and defaults for all NKit features. It serv
 
 Configuration parameters are split into types:
 
-- **Root level** — Applied before processing begins
-- **System level** — Per-system overrides (e.g. different dat paths per system)
+- **Root level** - Applied before processing begins
+- **System level** - Per-system overrides (e.g. different dat paths per system)
 
 System level params override Root level parameters of the same name when present. The params `task`, `system`, `in`, `r`, `arc`, `logOut`, `logOutLevel`, `consoleLevel` are root level only.
 
@@ -233,16 +233,16 @@ Dedupe [1/2]: .1.2.3.4.5  ~ 0m 12s  In:124MiB/s  Proc:98MiB/s  Out:87MiB/s
 | Stage | What runs here | Threading |
 |-------|---------------|-----------|
 | **In** | Reading and decoding the source image (format detection, container decode, raw sector reads) | Serial |
-| **Proc** | CPU-heavy work per section — Wii/WiiU decryption and hash validation/creation, PS3 de/encryption, junk generation, CRC/XXHash computation | **Parallel** (auto-scaling) |
-| **Out** | Writing the output format in guaranteed section order — final CRC, output format encoding, file writes. Some formats such as RVZ compress blocks in parallel within this stage | Serial (ordered) |
+| **Proc** | CPU-heavy work per section - Wii/WiiU decryption and hash validation/creation, PS3 de/encryption, junk generation, CRC/XXHash computation | **Parallel** (auto-scaling) |
+| **Out** | Writing the output format in guaranteed section order - final CRC, output format encoding, file writes. Some formats such as RVZ compress blocks in parallel within this stage | Serial (ordered) |
 
 ### Why the numbers fluctuate
 
-The throughput in each stage is not constant. Processing is not uniform across a disc — some sections require significantly more work than others (encrypted partitions, dense data areas, sections with large gaps). The numbers reflect actual throughput at that moment, so they rise and fall as the pipeline moves through different disc regions.
+The throughput in each stage is not constant. Processing is not uniform across a disc - some sections require significantly more work than others (encrypted partitions, dense data areas, sections with large gaps). The numbers reflect actual throughput at that moment, so they rise and fall as the pipeline moves through different disc regions.
 
 ### The parallel stage
 
-**Proc** auto-scales its worker count based on throughput feedback (hill-climbing). Currently the parallel work covers cryptographic operations and hash computation. Block compression for output formats like RVZ is performed in the Out stage rather than in parallel — this is a known planned improvement. Moving compression into the parallel stage requires tracking processed block checksums to know which blocks to compress and which to skip, and that work is deferred until the core is more stable.
+**Proc** auto-scales its worker count based on throughput feedback (hill-climbing). Currently the parallel work covers cryptographic operations and hash computation. Block compression for output formats like RVZ is performed in the Out stage rather than in parallel - this is a known planned improvement. Moving compression into the parallel stage requires tracking processed block checksums to know which blocks to compress and which to skip, and that work is deferred until the core is more stable.
 
 If you see **Out** as the bottleneck (much lower than In and Proc), you are likely writing a compressed output format (RVZ, CSO) where compression is the limiting factor.
 

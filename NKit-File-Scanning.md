@@ -39,15 +39,15 @@ NKit automatically groups split files into a single logical image:
 - **Multi-part RAR:** `file.rar`, `file.r01`, ... or `file.part001.rar`, `file.part002.rar`, ...
 - **Split archives:** `file.zip`, `file.z01`, ... or `file.7z`, `file.001`, ...
 
-All parts are processed together as one image — even when contained inside split archives.
+All parts are processed together as one image - even when contained inside split archives.
 
 ## Special Files
 
 NKit also recognises certain special files regardless of location:
 
-- `tmd` / `tmd.*` — WiiU title metadata
-- `cetk` / `tik` — Tickets
-- `ps3_disc.sfb` — PS3 disc identifier (used by Fix task)
+- `tmd` / `tmd.*` - WiiU title metadata
+- `cetk` / `tik` - Tickets
+- `ps3_disc.sfb` - PS3 disc identifier (used by Fix task)
 
 ## Recursion
 
@@ -57,5 +57,5 @@ NKit also recognises certain special files regardless of location:
 
 ## Related
 
-- [File Masks](NKit-File-Masks) — Detailed mask syntax, archive masks, regex
-- [Usage](NKit-CLI) — Full parameter documentation
+- [File Masks](NKit-File-Masks) - Detailed mask syntax, archive masks, regex
+- [Usage](NKit-CLI) - Full parameter documentation

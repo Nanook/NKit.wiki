@@ -4,7 +4,7 @@ A collection of `nkds` command examples. For NKit CLI examples, see the [Cheat S
 
 ## NKit Parameter Pass-Through
 
-The `add`, `ogmr`, `verify`, and `export` commands pass unrecognised options directly to the NKit engine. This means any valid NKit parameter can be appended to these commands — keys, dats, verification mode, system filter, etc.
+The `add`, `ogmr`, `verify`, and `export` commands pass unrecognised options directly to the NKit engine. This means any valid NKit parameter can be appended to these commands - keys, dats, verification mode, system filter, etc.
 
 > **Note:** Not all parameter combinations have been tested. If you encounter unexpected behaviour with pass-through options, please report it on [Discord](Links).
 
@@ -94,7 +94,7 @@ nkds adddir --datastore D:\NKitData --set saves D:\MySaves
 
 ---
 
-## OGMR — One Game, Many ROMs
+## OGMR - One Game, Many ROMs
 
 Pre-built OGMR YAML files and the `dat_grouper.py` generation script are available in the [`OGMR` folder](https://github.com/Nanook/NKit/tree/main/OGMR) of the public repo. See the [OGMR wiki page](NKDS-OGMR) for full documentation.
 
@@ -236,10 +236,10 @@ nkds rm --datastore D:\NKitData\wii.nkds --mask "Example Shovelware (USA).iso"
 
 nkds restore --datastore D:\NKitData\wii.nkds --mask "Accidentally Removed*"
 
-# Fast compact (default) — index-only, shard files never touched, completes in seconds
+# Fast compact (default) - index-only, shard files never touched, completes in seconds
 nkds compact --datastore D:\NKitData\wii.nkds
 
-# Full compact — rewrites shards, permanently reclaims disk space (irreversible)
+# Full compact - rewrites shards, permanently reclaims disk space (irreversible)
 nkds compact --datastore D:\NKitData\wii.nkds --full
 
 nkds cp --datastore D:\NKitData\wii.nkds

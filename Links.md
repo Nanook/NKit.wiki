@@ -7,7 +7,7 @@
 | Discord | https://discord.gg/YT792u5yWJ |
 | YouTube | https://www.youtube.com/@nanook_nkit |
 
-*Videos won't be on a regular schedule — subscribe and click the notification bell so you don't miss deep-dives, feature walkthroughs, and preservation-related content as they come out.*
+*Videos won't be on a regular schedule - subscribe and click the notification bell so you don't miss deep-dives, feature walkthroughs, and preservation-related content as they come out.*
 
 ## Support the Project
 

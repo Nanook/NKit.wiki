@@ -1,4 +1,4 @@
-> `.nkit.yaml` — a container-independent, encryption-independent fingerprint of a disc image's logical structure. Used for verification, deduplication, and reconstruction.
+> `.nkit.yaml` - a container-independent, encryption-independent fingerprint of a disc image's logical structure. Used for verification, deduplication, and reconstruction.
 
 ## Overview
 
@@ -10,13 +10,13 @@ Scans are written as `.nkit.yaml` (current format, v2.0). Legacy `.nkit` XML sca
 
 ## What a Scan Contains
 
-- **System and media type** — GameCube, Wii, WiiU, PS3, etc.
+- **System and media type** - GameCube, Wii, WiiU, PS3, etc.
 - **Image size and CRC32 / decrypted CRC32**
-- **Area records** — the major regions of the disc (header, partition table, filesystems, audio, gaps)
-- **Section records** — individual 32KB blocks within each area, with CRC and type
-- **File records** — internal disc filesystem entries with offsets, sizes, and checksums
-- **Encryption state** — whether each area is encrypted and what key was used
-- **Verification metadata** — checksums used for in-checksum and dat-lookup verification
+- **Area records** - the major regions of the disc (header, partition table, filesystems, audio, gaps)
+- **Section records** - individual 32KB blocks within each area, with CRC and type
+- **File records** - internal disc filesystem entries with offsets, sizes, and checksums
+- **Encryption state** - whether each area is encrypted and what key was used
+- **Verification metadata** - checksums used for in-checksum and dat-lookup verification
 
 ---
 
@@ -73,7 +73,7 @@ Output file: `<image-name>.nkit.yaml` in the scan output directory.
 
 ## Using Scans for Verification
 
-Scans feed into the NKit verification chain. When a scan exists for an image, NKit can verify the image by comparing its computed sections against the stored scan values — without needing a dat file.
+Scans feed into the NKit verification chain. When a scan exists for an image, NKit can verify the image by comparing its computed sections against the stored scan values - without needing a dat file.
 
 ```bash
 # Verify using a previously saved scan
@@ -90,7 +90,7 @@ The same Wii game stored as ISO, RVZ, WBFS, or CISO all produce identical scans 
 
 1. The container decoder (`*AsIso`) presents a uniform logical disc stream
 2. The scanner operates on that logical stream, not the container bytes
-3. Encryption is handled before scanning — PS3 encrypted and decrypted versions produce the same scan
+3. Encryption is handled before scanning - PS3 encrypted and decrypted versions produce the same scan
 
 This means a scan produced from an RVZ can verify an ISO of the same game, and vice versa.
 
@@ -104,6 +104,6 @@ The original scan format (v1.0) used XML with a `.nkit` extension. It is still r
 
 ## Related
 
-- [NKit Verify](NKit-Verify) — how scans are used in the verification chain
-- [NKit Processing Tasks](NKit-Processing-Tasks) — the Scan task
-- [NKit CLI](NKit-CLI) — scan command parameters
+- [NKit Verify](NKit-Verify) - how scans are used in the verification chain
+- [NKit Processing Tasks](NKit-Processing-Tasks) - the Scan task
+- [NKit CLI](NKit-CLI) - scan command parameters

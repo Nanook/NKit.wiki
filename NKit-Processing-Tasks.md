@@ -4,18 +4,18 @@ NKit performs various tasks when processing disc images. The following table sho
 |--------|:-------:|:-------------:|:------:|:-------:|:---:|:----------:|:----:|:------:|
 | GameCube | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Wii | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| WiiU | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
+| WiiU | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
 | PS3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| PS1 | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| PS2 | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| PSP | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Dreamcast | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Saturn | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Sega CD | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| CD-i | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| PC Engine | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Xbox / Xbox 360 | ✅ | ✅ | ✅ | ✅ | ❌ | — | ✅ | ✅ |
-| Default / ISO9660 | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
+| PS1 | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| PS2 | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| PSP | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| Dreamcast | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| Saturn | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| Sega CD | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| CD-i | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| PC Engine | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
+| Xbox / Xbox 360 | ✅ | ✅ | ✅ | ✅ | ❌ | - | ✅ | ✅ |
+| Default / ISO9660 | ✅ | ✅ | ✅ | ✅ | - | - | ✅ | ✅ |
 
 **Notes:**
 - Convert is available for all systems (CSO/ZSO for ISO9660 systems, XISO for Xbox, full format matrix for GC/Wii/WiiU)
@@ -25,7 +25,7 @@ NKit performs various tasks when processing disc images. The following table sho
 
 ## Scan
 
-Process an entire image and output a YAML NKit scan (`<name>.nkit.yaml`). Scans are a logical hybrid map of the image and filesystems. All scan data is exposed to the NKit engine as it processes images. They also serve as a fingerprint — as they're YAML they can be compared easily to determine differences between similar images.
+Process an entire image and output a YAML NKit scan (`<name>.nkit.yaml`). Scans are a logical hybrid map of the image and filesystems. All scan data is exposed to the NKit engine as it processes images. They also serve as a fingerprint - as they're YAML they can be compared easily to determine differences between similar images.
 
 Scans are container-independent: the same image in ISO/WBFS/CISO/WIA/RVZ produces an identical scan. PS3 encrypted and decrypted versions also produce the same scan.
 
@@ -45,7 +45,7 @@ When converting to ISO, NKit uses the Expand task internally.
 
 RVZ is a fresh implementation from the [spec](https://github.com/dolphin-emu/dolphin/blob/master/docs/WiaAndRvz.md). Fully compatible with Dolphin. Not binary-equal to Dolphin-created RVZ due to NKit inserting source checksums (XXHash64, MD5, SHA-1, CRC32) and minor encoding differences.
 
-WBFS and CISO support both lossless and lossy (scrubbed) modes. NKit is the first app to create **lossless WBFS and CISO** — expanding back to full ISO produces a byte-identical result.
+WBFS and CISO support both lossless and lossy (scrubbed) modes. NKit is the first app to create **lossless WBFS and CISO** - expanding back to full ISO produces a byte-identical result.
 
 ### WiiU
 
@@ -59,14 +59,14 @@ WBFS and CISO support both lossless and lossy (scrubbed) modes. NKit is the firs
 
 **Conversion direction rules:**
 - **Single-file → single-file** (WUD/WUX ↔ WUD/WUX): bidirectional
-- **Single-file → index** (WUD/WUX → APP/WUA/Loadiine): one way only — decrypted index-based formats cannot convert back to a single encrypted disc image
+- **Single-file → index** (WUD/WUX → APP/WUA/Loadiine): one way only - decrypted index-based formats cannot convert back to a single encrypted disc image
 - **Index ↔ index** (APP/WUA/Loadiine ↔ APP/WUA/Loadiine): bidirectional between all index-based formats
 
-When converting to ISO (WUD), NKit uses the Expand task. CDN/APP sources can only convert to APP. WUA and Loadiine are lossy formats — the decrypted content is re-encrypted with a synthetic key, so the output is not byte-identical to the original disc.
+When converting to ISO (WUD), NKit uses the Expand task. CDN/APP sources can only convert to APP. WUA and Loadiine are lossy formats - the decrypted content is re-encrypted with a synthetic key, so the output is not byte-identical to the original disc.
 
 ### Dreamcast
 
-Convert between Redump (CUE+BIN) ↔ Tosec (GDI) — including from CHD and Redump GDI.
+Convert between Redump (CUE+BIN) ↔ Tosec (GDI) - including from CHD and Redump GDI.
 
 ### PS3
 
@@ -166,7 +166,7 @@ WUD/WUX discs extract with full partition layout. APP/CDN and WUA/Loadiine sourc
         └── ...
 ```
 
-WUA and Loadiine sources produce the same structure — the title's `code/`, `content/` and `meta/` folders plus the `title.tik`, `title.tmd` and `title.cert` from the SI partition.
+WUA and Loadiine sources produce the same structure - the title's `code/`, `content/` and `meta/` folders plus the `title.tik`, `title.tmd` and `title.cert` from the SI partition.
 
 ### Xbox / Xbox 360
 
@@ -216,7 +216,7 @@ Requires FixFiles (extracted via FixExtract):
 
 Builds an ISO from extracted JB/folder files using an IRD. Scans for `PS3_DISC.SFB`, reads `PARAM.SFO`, and locates the best-fit IRD for image reconstruction.
 
-Non-contiguous / interleaved files are supported (unique to NKit — other IRD tools do not support this).
+Non-contiguous / interleaved files are supported (unique to NKit - other IRD tools do not support this).
 
 ```
 /FixFiles
@@ -248,8 +248,8 @@ Produces:
 ### Wii
 
 Extracts all non-game partitions:
-- `<ContentSHA>_<N/K>_<FullPartitionCrc>` — Update Partitions
-- `<PartitionId>_<ChannelNo>_<GameId>_<N/K>_<FullPartitionCrc>` — Channels / VC
+- `<ContentSHA>_<N/K>_<FullPartitionCrc>` - Update Partitions
+- `<PartitionId>_<ChannelNo>_<GameId>_<N/K>_<FullPartitionCrc>` - Channels / VC
 
 ### PS3
 
@@ -276,19 +276,19 @@ See the [Verify](NKit-Verify) page for detailed information.
 
 ## Dedupe (NKDS)
 
-Dedupe processes disc images through the NKit pipeline and stores them into an NKDS DataStore — a content-addressed block store with filesystem-level deduplication and Zstandard compression.
+Dedupe processes disc images through the NKit pipeline and stores them into an NKDS DataStore - a content-addressed block store with filesystem-level deduplication and Zstandard compression.
 
 Unlike traditional compression which operates on individual files in isolation, NKDS deduplicates across your entire collection. Shared system updates, engine libraries, textures, and media files are stored once regardless of how many images reference them.
 
 **Key characteristics:**
 - ~80% space savings for typical collections
-- Byte-perfect reconstruction — every stored image is verifiable
+- Byte-perfect reconstruction - every stored image is verifiable
 - Mountable as a virtual filesystem (Dokan on Windows, FUSE on Linux/macOS)
 - Crash-safe with dual-header atomic commits
 
 Dedupe can be triggered via:
-- `nkit -task dedupe` — the NKit CLI dedupe task
-- `nkds add` — the NKDS CLI add command
+- `nkit -task dedupe` - the NKit CLI dedupe task
+- `nkds add` - the NKDS CLI add command
 - The NKDS UI add function
 
 See the [NKDS](NKDS) page for full DataStore documentation.

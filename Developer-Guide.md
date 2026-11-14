@@ -15,13 +15,13 @@ The source code is available on [GitHub](https://github.com/Nanook/NKit). Contri
 
 | Library | Assembly | Namespace | Purpose |
 |---------|----------|-----------|---------|
-| `NKit` | `NKitLib` | `Nanook.NKit` | Disc image processing engine — convert, extract, scan, verify, fix, dedupe |
-| `NKitDataStore` | `NKitDataStore` | `NKitDataStore` | Block storage engine — content-addressed shards, index, compaction |
-| `NKDS` | `NKDSLib` | `NKDS` | DataStore product — set management, VFS mount orchestration |
+| `NKit` | `NKitLib` | `Nanook.NKit` | Disc image processing engine - convert, extract, scan, verify, fix, dedupe |
+| `NKitDataStore` | `NKitDataStore` | `NKitDataStore` | Block storage engine - content-addressed shards, index, compaction |
+| `NKDS` | `NKDSLib` | `NKDS` | DataStore product - set management, VFS mount orchestration |
 | `NKitCore` | (dependency) | `NKitCore` | Generic async section pipeline (StreamBlockCore) |
 | `NKitStream` | (dependency) | `NKitStream` | BufferStream and streaming primitives |
 
-> **Planned NuGet packages:** `NKit` · `NKitDataStore` · `NKDS` — not yet published. See the [Roadmap](Roadmap) for details.
+> **Planned NuGet packages:** `NKit` · `NKitDataStore` · `NKDS` - not yet published. See the [Roadmap](Roadmap) for details.
 
 NuGet packages are planned for a future release. See the [Roadmap](Roadmap) for details.
 
@@ -44,7 +44,7 @@ NuGet packages are planned for a future release. See the [Roadmap](Roadmap) for 
 All libraries are designed for .NET Native AOT. This means:
 - **No reflection** in any read/write/parse/process path
 - **No runtime code generation** (no `Emit`, no expression trees in hot paths)
-- **No reflection-based serialisers** (no `System.Text.Json` or `YamlDotNet` in format I/O paths) — all parsing is hand-written
+- **No reflection-based serialisers** (no `System.Text.Json` or `YamlDotNet` in format I/O paths) - all parsing is hand-written
 - Custom YAML reading/writing uses `AotYamlSerializer` in `NKit.UI/Helpers/Yaml/`
 
 If you extend NKit with a new format reader, step, or container decoder, it must follow these constraints.
@@ -62,11 +62,11 @@ uint value = buffer.ReadUInt32L(offset);   // little-endian
 buffer.WriteUInt32B(offset, value);
 ```
 
-Never use `BitConverter.ToUInt32(bytes, offset)` directly — it is host-endian and will produce wrong results on any non-x64 host, and inconsistent results across platforms.
+Never use `BitConverter.ToUInt32(bytes, offset)` directly - it is host-endian and will produce wrong results on any non-x64 host, and inconsistent results across platforms.
 
 ### Forward-reading streams
 
-Source images are read as forward-only streams. Decoders and format readers must not seek backwards in the raw source. If you need to re-read a region, the `BufferStream` cache handles it transparently — but only for regions within the current cache window. Design format readers to be forward-sequential.
+Source images are read as forward-only streams. Decoders and format readers must not seek backwards in the raw source. If you need to re-read a region, the `BufferStream` cache handles it transparently - but only for regions within the current cache window. Design format readers to be forward-sequential.
 
 ---
 
@@ -122,7 +122,7 @@ The `DataStore` class in `NKitDataStore` is the main entry point for storage ope
 
 ## Adding a New Format (Container Decoder)
 
-New container decoders implement `IAsIso` — the interface that presents any source as a raw ISO stream to the readers above:
+New container decoders implement `IAsIso` - the interface that presents any source as a raw ISO stream to the readers above:
 
 ```csharp
 public interface IAsIso : IDisposable
@@ -154,7 +154,7 @@ public interface INKitStep
 }
 ```
 
-Steps receive sections in **output order** (serial, ordered) on the Output stage thread. They must not assume anything about threading within `Process` — multiple sections may be processing concurrently in the stages above, but by the time a section reaches `INKitStep.Process` it is always serial.
+Steps receive sections in **output order** (serial, ordered) on the Output stage thread. They must not assume anything about threading within `Process` - multiple sections may be processing concurrently in the stages above, but by the time a section reaches `INKitStep.Process` it is always serial.
 
 ---
 
@@ -198,7 +198,7 @@ Tests use xUnit with FsCheck for property-based tests. The test projects are:
 | `NKitCore.Tests` | Pipeline section engine |
 | `NKitStream.Tests` | BufferStream, file scanning |
 
-**Wiped image tests** (`NKit.Tests/WipedImageTests/`) are integration tests that run the full pipeline against reference disc images. They require the test fixture files and are not run in CI by default — they take ~40 minutes.
+**Wiped image tests** (`NKit.Tests/WipedImageTests/`) are integration tests that run the full pipeline against reference disc images. They require the test fixture files and are not run in CI by default - they take ~40 minutes.
 
 Run a filtered subset:
 
@@ -223,7 +223,7 @@ dotnet test NKit.Tests --filter "Trait=Area~Configuration" --no-restore
 
 ## Further Reading
 
-- [Architecture](Architecture) — Design principles and how the pieces fit together
-- [NKDS Storage Model](NKDS-Storage-Model) — Block store design and crash safety
-- [NKit CLI](NKit-CLI) — Full parameter reference (same parameters available programmatically)
-- [Roadmap](Roadmap) — Planned features including NuGet library releases
+- [Architecture](Architecture) - Design principles and how the pieces fit together
+- [NKDS Storage Model](NKDS-Storage-Model) - Block store design and crash safety
+- [NKit CLI](NKit-CLI) - Full parameter reference (same parameters available programmatically)
+- [Roadmap](Roadmap) - Planned features including NuGet library releases

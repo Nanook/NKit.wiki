@@ -50,13 +50,13 @@ The following features are currently planned or under active development. This l
 
 ### NuGet Libraries (planned)
 
-The following libraries are planned for NuGet release — not yet published:
+The following libraries are planned for NuGet release - not yet published:
 
 | Package | Purpose |
 |---------|---------|
-| `NKit` | Disc image processing engine — embed Convert, Extract, Scan, Verify, Fix, Dedupe in your own project |
-| `NKitDataStore` | Block storage engine — content-addressed shards, compaction, crash-safe writes |
-| `NKDS` | DataStore product — set management and VFS mount orchestration |
+| `NKit` | Disc image processing engine - embed Convert, Extract, Scan, Verify, Fix, Dedupe in your own project |
+| `NKitDataStore` | Block storage engine - content-addressed shards, compaction, crash-safe writes |
+| `NKDS` | DataStore product - set management and VFS mount orchestration |
 
 ---
 

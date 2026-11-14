@@ -1,4 +1,4 @@
-# NKDS — User Guide
+# NKDS - User Guide
 
 > **⚠️ IMPORTANT NOTICE:** NKDS is currently in an **alpha / Proof of Concept (PoC) release**. Do not use it to persist data that is not backed up elsewhere.
 
@@ -35,7 +35,7 @@ D:\NKitData\
 
 ### Set
 
-A set is a named collection of images stored together. Images across sets share nothing — a block
+A set is a named collection of images stored together. Images across sets share nothing - a block
 in the `wii` set is never deduped against a block in the `gamecube` set. Keep related images in
 the same set to get the best deduplication.
 
@@ -47,7 +47,7 @@ directory), operations apply to all sets in that directory.
 
 ### Image
 
-An image is a single disc or application — Wii, GameCube, Wii U, etc. Disc images are deconstructed and their internal files are stored block-by-block with deduplication and Zstandard compression when over the configured block size (e.g. 64 KiB). This allows them to be seeked and recreated on request during verify, export, or mount reads.
+An image is a single disc or application - Wii, GameCube, Wii U, etc. Disc images are deconstructed and their internal files are stored block-by-block with deduplication and Zstandard compression when over the configured block size (e.g. 64 KiB). This allows them to be seeked and recreated on request during verify, export, or mount reads.
 
 ### Block
 
@@ -60,7 +60,7 @@ Crucially, **deduplication happens at the internal file (filesystem) level** rat
 
 The binary data file that holds the compressed blocks. A shard grows until it reaches the
 configured shard size (default 50 GiB), then a new one is created. Shard files are never
-split — a block always lives entirely within one shard.
+split - a block always lives entirely within one shard.
 
 ### Filesystem YAML
 
@@ -71,22 +71,22 @@ available when mounting.
 
 ### Folder Storage
 
-Not everything stored in NKDS has to be a disc image. The `ImageFormat.Folder` format lets you store arbitrary directory structures — loose files, homebrew collections, save-game backups, or any other folder of data — directly in a set.
+Not everything stored in NKDS has to be a disc image. The `ImageFormat.Folder` format lets you store arbitrary directory structures - loose files, homebrew collections, save-game backups, or any other folder of data - directly in a set.
 
-Files within a folder are chunked into blocks and compressed with the same block-level deduplication used for disc images. Identical files (or identical regions within files) across multiple folder additions share physical storage, just as they would across disc images. No disc image processing pipeline is involved — files are stored as flat block sequences without any detection, normalisation, or conversion steps.
+Files within a folder are chunked into blocks and compressed with the same block-level deduplication used for disc images. Identical files (or identical regions within files) across multiple folder additions share physical storage, just as they would across disc images. No disc image processing pipeline is involved - files are stored as flat block sequences without any detection, normalisation, or conversion steps.
 
-A `filesystem.yaml` is automatically generated for each folder, recording the directory tree along with file offsets and hashes for every stored file. This means folder contents are browsable via `nkds mount -fs` just like disc image filesystems. Because there is no disc image to reconstruct, folder images appear only in the filesystem view (`-fs`) — they have no image view (`-i`).
+A `filesystem.yaml` is automatically generated for each folder, recording the directory tree along with file offsets and hashes for every stored file. This means folder contents are browsable via `nkds mount -fs` just like disc image filesystems. Because there is no disc image to reconstruct, folder images appear only in the filesystem view (`-fs`) - they have no image view (`-i`).
 
 The primary way to ingest folder content is the `nkds adddir` command.
 
 ### TmdAppFolder
 
-When Wii U TmdApp images are processed via `nkds add`, the source folder may contain multiple TMD index files (`tmd.0`, `tmd.1`, `tmd.2`, …). Each index file is processed as a separate child image with a disambiguated name — for example, `"Game Title [tmd.0]"`, `"Game Title [tmd.1]"`, and so on. After all child images have been committed, NKDS automatically creates a **TmdAppFolder** image that aggregates them into a single browsable structure.
+When Wii U TmdApp images are processed via `nkds add`, the source folder may contain multiple TMD index files (`tmd.0`, `tmd.1`, `tmd.2`, …). Each index file is processed as a separate child image with a disambiguated name - for example, `"Game Title [tmd.0]"`, `"Game Title [tmd.1]"`, and so on. After all child images have been committed, NKDS automatically creates a **TmdAppFolder** image that aggregates them into a single browsable structure.
 
 The TmdAppFolder's `filesystem.yaml` has two sections:
 
-- **`fs`** — real files stored as blocks in the set (e.g. `tmd`, `tik`, `cetk`, `h3`). These are the metadata and ticket files that accompany the title.
-- **`ifs`** — image file references that point to content inside the child `[tmd.X]` images by image ID. Rather than duplicating the child image data, the TmdAppFolder references it in place.
+- **`fs`** - real files stored as blocks in the set (e.g. `tmd`, `tik`, `cetk`, `h3`). These are the metadata and ticket files that accompany the title.
+- **`ifs`** - image file references that point to content inside the child `[tmd.X]` images by image ID. Rather than duplicating the child image data, the TmdAppFolder references it in place.
 
 How TmdAppFolder images appear when mounted depends on the view mode:
 
@@ -114,7 +114,7 @@ nkds add --datastore D:\NKitData\wii.nkds D:\WiiISOs
 ```
 
 `nkds add` runs the full NKit pipeline (detect system, normalise, deduplicate, verify) and stores
-the result. You can add individual files, a folder, or a glob mask. Add is always incremental —
+the result. You can add individual files, a folder, or a glob mask. Add is always incremental -
 images already present in the set are skipped.
 
 ### 3. Browse and verify
@@ -144,7 +144,7 @@ as folders. Navigate inside a disc image the same way you would browse a folder 
 
 ## Commands
 
-### `nkds create` — Create a new set
+### `nkds create` - Create a new set
 
 ```
 nkds create <set-name> [options]
@@ -170,12 +170,12 @@ nkds create --datastore D:\NKitData psp --shard-size 10GiB
 nkds create --datastore D:\NKitData portable --shard-size 0
 ```
 
-**Size syntax** — Sizes accept suffixes: `KiB`, `MiB`, `GiB`, `TiB`, `KB`, `MB`, `GB`, `TB`,
+**Size syntax** - Sizes accept suffixes: `KiB`, `MiB`, `GiB`, `TiB`, `KB`, `MB`, `GB`, `TB`,
 or bare bytes. Suffix matching is case-insensitive.
 
 ---
 
-### `nkds add` — Import images
+### `nkds add` - Import images
 
 ```
 nkds add --datastore <path> [options] <input ...>
@@ -216,13 +216,13 @@ nkds add --datastore D:\NKitData\wii.nkds D:\WiiISOs --no-archives
 
 ---
 
-### `nkds adddir` — Store directory contents directly
+### `nkds adddir` - Store directory contents directly
 
 ```
 nkds adddir --datastore <path> [options] <directory>
 ```
 
-Store the contents of a directory directly into a set using the `ImageFormat.Folder` format. Unlike `nkds add`, this command bypasses the NKit processing pipeline entirely — no disc image detection, normalisation, or conversion occurs. Files are chunked into blocks and compressed with the same block-level deduplication used for disc images, so identical files (or identical regions within files) across multiple additions share physical storage.
+Store the contents of a directory directly into a set using the `ImageFormat.Folder` format. Unlike `nkds add`, this command bypasses the NKit processing pipeline entirely - no disc image detection, normalisation, or conversion occurs. Files are chunked into blocks and compressed with the same block-level deduplication used for disc images, so identical files (or identical regions within files) across multiple additions share physical storage.
 
 A `filesystem.yaml` is automatically generated recording the directory tree, file offsets, and hashes for each stored file. This means folder contents are browsable via `nkds mount -fs` just like disc image filesystems.
 
@@ -245,7 +245,7 @@ nkds adddir --datastore D:\NKitData\extras.nkds D:\MyFiles\Saves --recursive
 
 ---
 
-### `nkds 1gmr` — Batch import with per-game routing
+### `nkds 1gmr` - Batch import with per-game routing
 
 ```
 nkds 1gmr <1gmr-yaml> [options] <input ...>
@@ -284,7 +284,7 @@ games:
       - '^007 - Quantum(?= \(|\.iso|$)'
 ```
 
-Each mask is a .NET regular expression. A game entry can have multiple masks to cover different naming conventions for the same title. The set name is derived from the `name` field — filesystem-unsafe characters (`: ? * < > | " / \`) are replaced with `_` to produce a valid filename.
+Each mask is a .NET regular expression. A game entry can have multiple masks to cover different naming conventions for the same title. The set name is derived from the `name` field - filesystem-unsafe characters (`: ? * < > | " / \`) are replaced with `_` to produce a valid filename.
 
 #### Regex Mask Matching
 
@@ -292,7 +292,7 @@ When processing input files, the command extracts each file's name (without dire
 
 1. Game entries are evaluated in the order they appear in the YAML file.
 2. For each game entry, its masks are tested against the filename.
-3. **First-match-wins** — the file is assigned to the first game entry whose mask matches. Evaluation stops immediately.
+3. **First-match-wins** - the file is assigned to the first game entry whose mask matches. Evaluation stops immediately.
 4. Matching is **case-insensitive**.
 5. If a filename does not match any mask in the YAML, it is skipped and added to the unmatched list.
 
@@ -302,11 +302,11 @@ After processing completes, the command displays a distinct "Unmatched files" se
 
 #### Aux Store Support
 
-Aux store routing works automatically during `1gmr` import — no extra flags are needed. If an aux store file (e.g. `wii.aux.nkds`) exists in the DataStore directory, update partition blocks are routed to the aux store and game data blocks go to the primary per-game set, exactly as with `nkds add`.
+Aux store routing works automatically during `1gmr` import - no extra flags are needed. If an aux store file (e.g. `wii.aux.nkds`) exists in the DataStore directory, update partition blocks are routed to the aux store and game data blocks go to the primary per-game set, exactly as with `nkds add`.
 
 #### Vetting YAML Against Dat Files
 
-The 1GMR YAML files should be vetted against dat files (e.g. No-Intro, Redump) to ensure each mask uniquely identifies one game. If a mask inadvertently matches filenames belonging to multiple games, the first-match-wins rule applies — the file is routed to whichever game entry appears first in the YAML. Validate your YAML against your dat source to avoid misrouting.
+The 1GMR YAML files should be vetted against dat files (e.g. No-Intro, Redump) to ensure each mask uniquely identifies one game. If a mask inadvertently matches filenames belonging to multiple games, the first-match-wins rule applies - the file is routed to whichever game entry appears first in the YAML. Validate your YAML against your dat source to avoid misrouting.
 
 **Examples**
 
@@ -326,7 +326,7 @@ nkds 1gmr wii-1gmr.yaml --datastore D:\NKitData D:\WiiISOs -cfg nkit.yaml
 
 ---
 
-### `nkds list` — List images
+### `nkds list` - List images
 
 ```
 nkds list [options]
@@ -362,13 +362,13 @@ nkds list --datastore D:\NKitData --format json
 
 ---
 
-### `nkds remove` (`rm`) — Soft-delete images
+### `nkds remove` (`rm`) - Soft-delete images
 
 ```
 nkds remove --datastore <path> --mask <mask> [options]
 ```
 
-Mark one or more images as removed by setting a soft-delete flag (`removed=1`) in the set index. The block data for removed images is **not** physically deleted — shard files remain unchanged. This means you can undo a removal with `nkds restore` at any time, as long as you have not yet run `nkds compact` on the set.
+Mark one or more images as removed by setting a soft-delete flag (`removed=1`) in the set index. The block data for removed images is **not** physically deleted - shard files remain unchanged. This means you can undo a removal with `nkds restore` at any time, as long as you have not yet run `nkds compact` on the set.
 
 To actually reclaim disk space after removing images, run `nkds compact` (see below).
 
@@ -391,13 +391,13 @@ nkds rm --datastore D:\NKitData\wii.nkds --mask "Example Game (USA).iso"
 
 ---
 
-### `nkds restore` — Restore removed images
+### `nkds restore` - Restore removed images
 
 ```
 nkds restore --datastore <path> --mask <mask> [options]
 ```
 
-Reverse a soft-delete, recovering previously removed images. When you run `nkds remove`, images are only flagged — their block data remains intact in the shard files. `nkds restore` clears that flag and brings the images back into the active set so they appear in `nkds list` and `nkds mount` again.
+Reverse a soft-delete, recovering previously removed images. When you run `nkds remove`, images are only flagged - their block data remains intact in the shard files. `nkds restore` clears that flag and brings the images back into the active set so they appear in `nkds list` and `nkds mount` again.
 
 > **⚠️ Important:** Restore only works on images that have been soft-deleted and **not yet compacted**. Once you run `nkds compact`, the block data for removed images is permanently deleted and can no longer be recovered.
 
@@ -418,13 +418,13 @@ nkds restore --datastore D:\NKitData\wii.nkds --mask "Accidentally Removed*"
 
 ---
 
-### `nkds compact` (`cp`) — Permanently delete removed image data
+### `nkds compact` (`cp`) - Permanently delete removed image data
 
 ```
 nkds compact --datastore <path> [options]
 ```
 
-Permanently delete the block data for all soft-deleted images in a set and reclaim shard storage space. When you run `nkds remove`, images are only flagged — their blocks still occupy space in the shard files. `nkds compact` rewrites the shard files, stripping out every block that is no longer referenced by an active image, and shrinks the shards accordingly.
+Permanently delete the block data for all soft-deleted images in a set and reclaim shard storage space. When you run `nkds remove`, images are only flagged - their blocks still occupy space in the shard files. `nkds compact` rewrites the shard files, stripping out every block that is no longer referenced by an active image, and shrinks the shards accordingly.
 
 > **⚠️ Warning:** Compacted images **cannot** be restored. Once `nkds compact` has run, the block data for removed images is permanently deleted. Make sure you no longer need the removed images before compacting.
 
@@ -445,14 +445,14 @@ nkds cp --datastore D:\NKitData\wii.nkds
 > 💡 **Best practice: Don't compact between remove and re-add.**
 > If you're replacing a bad dump with a good dump of the same game, do not compact in between.
 > The bad dump and good dump share almost all their blocks. If you compact immediately after
-> removing the bad dump, NKDS destroys all its blocks — including the ones the good dump would
+> removing the bad dump, NKDS destroys all its blocks - including the ones the good dump would
 > have deduplicated against. Instead: remove the bad dump, add the good dump (which instantly
 > deduplicates against the still-present blocks), then compact. NKDS will only erase the small
 > percentage of blocks that the new dump didn't reuse.
 
 ---
 
-### `nkds rollback` — Revert a set to a previous state
+### `nkds rollback` - Revert a set to a previous state
 
 ```
 nkds rollback --datastore <path> <image-identifier>
@@ -474,7 +474,7 @@ nkds rollback --datastore D:\NKitData\wii.nkds "Example Game (USA).iso"
 
 ---
 
-### `nkds verify` — Verify stored images
+### `nkds verify` - Verify stored images
 
 ```
 nkds verify --datastore <path.nkds> --mask <mask> [options]
@@ -503,7 +503,7 @@ nkds verify --datastore D:\NKitData\wii.nkds --mask *.iso -cfg nkit.yaml
 
 ---
 
-### `nkds export` — Export images
+### `nkds export` - Export images
 
 ```
 nkds export --datastore <path.nkds> --mask <mask> --output <folder> [options]
@@ -538,7 +538,7 @@ nkds export --datastore D:\NKitData\wii.nkds --mask "Example Game*" -out C:\Temp
 
 ---
 
-### `nkds sets` — List sets
+### `nkds sets` - List sets
 
 ```
 nkds sets [options]
@@ -556,7 +556,7 @@ nkds sets --datastore D:\NKitData --format json
 
 ---
 
-### `nkds stats` — Storage statistics
+### `nkds stats` - Storage statistics
 
 ```
 nkds stats [options]
@@ -570,7 +570,7 @@ nkds stats [options]
 | `--format, -f` | Output format: `text`, `json`, or `yaml` |
 
 The stats output shows image count, total logical size, physical shard file size, and the
-**shrink ratio** — how much smaller the stored data is compared to the uncompressed originals.
+**shrink ratio** - how much smaller the stored data is compared to the uncompressed originals.
 
 ```
 nkds stats --datastore D:\NKitData
@@ -580,7 +580,7 @@ nkds stats --datastore D:\NKitData --format yaml
 
 ---
 
-### `nkds mount` — Virtual filesystem
+### `nkds mount` - Virtual filesystem
 
 ```
 nkds mount [options]
@@ -588,14 +588,14 @@ nkds mount [options]
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `--datastore, -ds` | — | DataStore directory or `.nkds` path |
-| `--mount, -m` | — | Mount point (drive letter on Windows, directory on Linux) |
-| `--image, -i` | — | Show images as files (e.g. `GameTitle.iso`) |
-| `--filesystem, -fs` | — | Show disc filesystem as folders |
-| `--system, -s` | — | Show system entries (headers, `filesystem.yaml`) |
+| `--datastore, -ds` | - | DataStore directory or `.nkds` path |
+| `--mount, -m` | - | Mount point (drive letter on Windows, directory on Linux) |
+| `--image, -i` | - | Show images as files (e.g. `GameTitle.iso`) |
+| `--filesystem, -fs` | - | Show disc filesystem as folders |
+| `--system, -s` | - | Show system entries (headers, `filesystem.yaml`) |
 | `--update, -u` | off | Enable write operations (rename and delete images) |
-| `--uid` | — | Set the owner UID for mounted files (Linux only) |
-| `--gid` | — | Set the owner GID for mounted files (Linux only) |
+| `--uid` | - | Set the owner UID for mounted files (Linux only) |
+| `--gid` | - | Set the owner GID for mounted files (Linux only) |
 | `--allow-other` | off | Allow other users to access the mount (Linux only) |
 
 When none of `-i`, `-fs`, or `-s` is given, the default is to show both images and filesystem
@@ -614,14 +614,14 @@ views. When one or more flags are explicitly given, only the selected views are 
 By default, the mount is strictly read-only to protect your archives. Adding `--update` (or `-u`)
 enables limited write semantics directly from your OS file explorer:
 
-- **Rename images** — rename a game file or folder in the mount and NKDS updates the image name
+- **Rename images** - rename a game file or folder in the mount and NKDS updates the image name
   in the database. This applies to the top-level image entries only, not files within the
   filesystem view.
-- **Delete images** — delete (or send to trash) a game in the mount and NKDS runs a soft-delete
+- **Delete images** - delete (or send to trash) a game in the mount and NKDS runs a soft-delete
   (`remove`) on that image. The image disappears from the mount immediately but its block data
   remains intact until you run `nkds compact`.
 
-Update mode does not allow modifying the contents of disc images or filesystem views — only
+Update mode does not allow modifying the contents of disc images or filesystem views - only
 renaming and deleting the images themselves.
 
 **Examples**
@@ -649,7 +649,7 @@ nkds mount --datastore /var/lib/nkitdata --mount /mnt/nkit
 nkds mount --datastore /var/lib/nkitdata --mount /mnt/nkit --uid 1000 --gid 1000 --allow-other
 ```
 
-**Unmounting** — Press `Ctrl+C` in the `nkds mount` console window, or use your OS unmount
+**Unmounting** - Press `Ctrl+C` in the `nkds mount` console window, or use your OS unmount
 command. After unmount, `nkds` checkpoints the SQLite WAL files automatically.
 
 ---
@@ -722,13 +722,13 @@ When you mount a folder containing many smaller sets (for instance, organized by
 
 ---
 
-## Auxiliary (Aux) DataStore — Splitting Update Partitions
+## Auxiliary (Aux) DataStore - Splitting Update Partitions
 
 ### The Problem
 
 In a **1G\*R** collection you keep every regional release and revision of every game. Wii and
 Wii U disc images all contain large update partitions that are nearly identical across every
-title in a region — often the exact same system menu update bundled into hundreds of discs.
+title in a region - often the exact same system menu update bundled into hundreds of discs.
 NKDS's block deduplication already collapses these into shared storage, but the update blocks
 still inflate your primary set's index and shard files. When your goal is a lean, portable
 primary set that holds only the unique game data, the update partitions are dead weight.
@@ -741,16 +741,16 @@ shared update data lives in a single, highly-deduplicated aux store.
 
 Key benefits:
 
-- **Smaller primary sets** — game-only data is significantly smaller without update partitions.
+- **Smaller primary sets** - game-only data is significantly smaller without update partitions.
   For a full 1G\*R Wii library, the aux store can reduce primary set size substantially because
   every regional variant shares the same update partition
-- **Massive aux deduplication** — hundreds of games sharing the same update partition compress
+- **Massive aux deduplication** - hundreds of games sharing the same update partition compress
   down to nearly nothing in the aux store
-- **Transparent fallback** — mounting, exporting, and verifying work identically whether or not
+- **Transparent fallback** - mounting, exporting, and verifying work identically whether or not
   the aux store is present
-- **Graceful degradation** — without the aux store, games still mount and play; update partition
+- **Graceful degradation** - without the aux store, games still mount and play; update partition
   regions simply read as zeros
-- **Portable primary** — carry just the primary set on a small drive for gaming; keep the aux
+- **Portable primary** - carry just the primary set on a small drive for gaming; keep the aux
   store on a larger archive drive for full 1:1 reconstruction when needed
 
 This pairs naturally with the 1G\*R workflow: your primary set holds the unique game content
@@ -765,13 +765,13 @@ Aux stores use a simple naming convention. No CLI flags, config files, or specia
 needed. NKDS auto-discovers the aux store by looking for a `.aux.nkds` file in the same
 directory as your primary sets.
 
-The aux store is typically named by system — for example, `wii.aux.nkds` holds update partition
+The aux store is typically named by system - for example, `wii.aux.nkds` holds update partition
 data for all Wii sets in that directory. All primary sets in the same directory share the same
 aux store automatically. You choose the aux name when you create it (e.g. `wii.aux`,
 `wiiu.aux`, or simply `update.aux` if you prefer a single shared store for all systems).
 
 If the aux file exists in the same directory, NKDS automatically enables aux routing (on writes)
-or aux fallback (on reads). If it doesn't exist, everything works exactly as before — no
+or aux fallback (on reads). If it doesn't exist, everything works exactly as before - no
 behaviour change whatsoever.
 
 ### Setting Up an Aux Store (1G*R Example)
@@ -788,7 +788,7 @@ nkds create --datastore D:\NKitData "Example Fighter Wii" --shard-size 0
 # 2. Create the shared aux set (holds update partitions for all games)
 nkds create --datastore D:\NKitData wii.aux
 
-# 3. Add all regional variants of a game — aux routing happens automatically
+# 3. Add all regional variants of a game - aux routing happens automatically
 nkds add --datastore "D:\NKitData\Example Racer Wii.nkds" D:\WiiISOs\ExampleRacer\
 nkds add --datastore "D:\NKitData\Example Fighter Wii.nkds" D:\WiiISOs\ExampleFighter\
 ```
@@ -809,7 +809,7 @@ D:\NKitData\
   wii.aux_0001.nkds             ← aux shard (grows as needed)
 ```
 
-Each primary `.nkds` file is self-contained and portable — copy it to another machine and the
+Each primary `.nkds` file is self-contained and portable - copy it to another machine and the
 game works (update regions read as zeros without the aux store). When the aux store is present,
 full 1:1 reconstruction is available for verification and export.
 
@@ -837,7 +837,7 @@ completely transparent to emulators and tools.
 
 The aux store is entirely optional. You can move or delete it at any time:
 
-- Games still mount and play perfectly — game data is entirely in the primary store
+- Games still mount and play perfectly - game data is entirely in the primary store
 - Update partition regions read as zeros (emulators typically don't need them)
 - Verification and export will report missing blocks but won't crash
 
@@ -907,7 +907,7 @@ The `.nkds` index file (separate-mode) uses a compact binary layout with two 256
 └──────────────────────────────────────────────────────────────┘
 ```
 
-The primary and secondary headers are identical copies for crash-safe atomic commits. The secondary header acts as a backup — if the primary is corrupted mid-write, the secondary provides a known-good state.
+The primary and secondary headers are identical copies for crash-safe atomic commits. The secondary header acts as a backup - if the primary is corrupted mid-write, the secondary provides a known-good state.
 
 ### Header Layout (256 bytes)
 
@@ -934,7 +934,7 @@ The primary and secondary headers are identical copies for crash-safe atomic com
 
 ### Directory Region and In-Place Updates
 
-The Image Directory is serialized and then compressed with Zstandard (zstd). A reserved region starting at offset 0x200 holds the compressed directory. When the compressed directory fits within `DirectoryRegionCapacity`, it is written in-place — no append or file growth is needed. This makes commits for small-to-medium sets (up to ~500 images) very fast.
+The Image Directory is serialized and then compressed with Zstandard (zstd). A reserved region starting at offset 0x200 holds the compressed directory. When the compressed directory fits within `DirectoryRegionCapacity`, it is written in-place - no append or file growth is needed. This makes commits for small-to-medium sets (up to ~500 images) very fast.
 
 When the compressed directory grows beyond the reserved capacity, it overflows to the end of the file. The `ImageDirectoryOffset` header field always points to the current location of the directory, whether in-place or appended.
 
@@ -944,11 +944,11 @@ Running `nkds compact` rewrites the index file and restores the in-place directo
 
 ---
 
-## Deep Dive: Shard Size 0 — Embedded Set Format
+## Deep Dive: Shard Size 0 - Embedded Set Format
 
 ### What is an Embedded Set?
 
-When you create a set with `shardSize=0`, the entire set is stored as a **single `.nkds` file**. There is no shard rotation — block data, the binary index, and a small footer are all packed into one file. This makes the set trivially portable: copy one file and you have everything.
+When you create a set with `shardSize=0`, the entire set is stored as a **single `.nkds` file**. There is no shard rotation - block data, the binary index, and a small footer are all packed into one file. This makes the set trivially portable: copy one file and you have everything.
 
 ### Binary Layout
 
@@ -966,19 +966,19 @@ When you create a set with `shardSize=0`, the entire set is stored as a **single
 
 Reading the file works from the tail: read the last 4 bytes to confirm the "NKDS" magic, then read the preceding 8 bytes (big-endian int64) to get the index size. The binary index starts at `file_size - 12 - Index_Size` (the "Shard Boundary"). The total footer is 12 bytes.
 
-The binary index is read in-place — no extraction or decompression to a temporary file is needed. The index uses the same format as separate-mode `.nkds` files (see "Binary Index File Layout" above), just positioned at an offset within the embedded file rather than at offset 0.
+The binary index is read in-place - no extraction or decompression to a temporary file is needed. The index uses the same format as separate-mode `.nkds` files (see "Binary Index File Layout" above), just positioned at an offset within the embedded file rather than at offset 0.
 
 ### Automatic Mode Detection
 
-NKDS automatically detects whether a `.nkds` file is in embedded mode or separate mode by checking the last 4 bytes for the "NKDS" magic. No configuration flags or naming conventions are needed — the file format is self-describing.
+NKDS automatically detects whether a `.nkds` file is in embedded mode or separate mode by checking the last 4 bytes for the "NKDS" magic. No configuration flags or naming conventions are needed - the file format is self-describing.
 
 ### The Extract / Re-Embed Write Cycle
 
 The binary index cannot be modified in place while it sits in the middle of the file (between block data and footer). Every write operation follows a rename-based state machine:
 
-1. **Extract** — The binary index is extracted to a standalone file, and the embedded file is renamed to a plain shard file. After this step, the set looks like a normal separate-mode set (index file + shard file).
-2. **Write** — All write operations (add, remove, compact, etc.) proceed normally against the standalone index and shard, exactly as they would with a non-zero shard size. New blocks are appended to the shard.
-3. **Re-embed** — The updated index and a new footer are appended to the shard, and the file is renamed back to the embedded filename, restoring the single-file format.
+1. **Extract** - The binary index is extracted to a standalone file, and the embedded file is renamed to a plain shard file. After this step, the set looks like a normal separate-mode set (index file + shard file).
+2. **Write** - All write operations (add, remove, compact, etc.) proceed normally against the standalone index and shard, exactly as they would with a non-zero shard size. New blocks are appended to the shard.
+3. **Re-embed** - The updated index and a new footer are appended to the shard, and the file is renamed back to the embedded filename, restoring the single-file format.
 
 Each intermediate state is unambiguously detectable by which files exist and their names, enabling perfect crash recovery at any point.
 
@@ -986,9 +986,9 @@ Each intermediate state is unambiguously detectable by which files exist and the
 
 The extract/re-embed cycle is lightweight compared to the old SQLite-based approach:
 
-- **No compression/decompression** — The binary index is not compressed as a whole, so extraction and re-embedding are simple file copies and renames.
-- **Zero-copy reads** — Reading the embedded index is a seek to the Shard Boundary followed by in-place reads. No temporary files are created for read operations.
-- **Block data untouched** — The block data region (bytes 0 to Shard Boundary) is never modified during writes or compaction. Only the index region at the end of the file changes.
+- **No compression/decompression** - The binary index is not compressed as a whole, so extraction and re-embedding are simple file copies and renames.
+- **Zero-copy reads** - Reading the embedded index is a seek to the Shard Boundary followed by in-place reads. No temporary files are created for read operations.
+- **Block data untouched** - The block data region (bytes 0 to Shard Boundary) is never modified during writes or compaction. Only the index region at the end of the file changes.
 
 For most workflows (including 1G*R collections with frequent adds), embedded sets perform comparably to separate-mode sets. The overhead is limited to a few file renames per write transaction.
 
@@ -998,26 +998,26 @@ The rename-based state machine ensures that a crash at any point leaves the file
 
 | Files on disk after crash | Recovery action |
 |---------------------------|----------------|
-| Only `test.nkds` with valid footer | Normal embedded file — no recovery needed |
-| `test.nkds` + `test_0000.nkds` | Mid-write state — treated as separate-mode set, writing can continue |
-| `test_0000.nkds.tmp` with footer magic | Re-embed was complete, rename interrupted — rename to `test.nkds` |
-| `test_0000.nkds.tmp` without footer magic | Append interrupted — re-append index from `test.nkds`, then rename |
-| `test.nkds.tmp` alongside `test.nkds` | Extraction interrupted — delete `.tmp`, embedded file is intact |
+| Only `test.nkds` with valid footer | Normal embedded file - no recovery needed |
+| `test.nkds` + `test_0000.nkds` | Mid-write state - treated as separate-mode set, writing can continue |
+| `test_0000.nkds.tmp` with footer magic | Re-embed was complete, rename interrupted - rename to `test.nkds` |
+| `test_0000.nkds.tmp` without footer magic | Append interrupted - re-append index from `test.nkds`, then rename |
+| `test.nkds.tmp` alongside `test.nkds` | Extraction interrupted - delete `.tmp`, embedded file is intact |
 
-Recovery is automatic on next open — no manual intervention required.
+Recovery is automatic on next open - no manual intervention required.
 
 ### Concurrent Access
 
 Embedded sets support the same concurrency model as separate-mode sets:
 
-- **Multiple concurrent readers** — Readers use position-independent I/O and can access block data and the index simultaneously without locking.
-- **Single writer** — During writes, the set is temporarily in separate-mode layout. Readers with open file handles continue reading from the old file until the re-embed rename completes.
-- **Atomic visibility** — The final rename is the commit point. Readers either see the old complete state or the new complete state, never a partial update.
+- **Multiple concurrent readers** - Readers use position-independent I/O and can access block data and the index simultaneously without locking.
+- **Single writer** - During writes, the set is temporarily in separate-mode layout. Readers with open file handles continue reading from the old file until the re-embed rename completes.
+- **Atomic visibility** - The final rename is the commit point. Readers either see the old complete state or the new complete state, never a partial update.
 
 ### When to Use Shard Size 0
 
-- **Portable distribution** — a single file is easy to copy, move, or share.
-- **1G*R collections** — each game and all its regional variants in one portable file.
+- **Portable distribution** - a single file is easy to copy, move, or share.
+- **1G*R collections** - each game and all its regional variants in one portable file.
 - **Small to medium collections** that benefit from single-file simplicity.
 - **Archival snapshots** where the set will not be modified after initial creation.
 
@@ -1029,23 +1029,23 @@ Shard size 0 works well for most use cases. For very large sets (hundreds of GB 
 
 ### Overview: Lazy Loading by Design
 
-NKDS mounts are designed to be lightweight. Metadata is loaded eagerly when the mount starts, but actual block data is loaded on demand — only when a file is read. This means you can mount one set or many sets simultaneously with a minimal memory footprint. The system never loads an entire disc image into memory; it reads only the blocks you actually access.
+NKDS mounts are designed to be lightweight. Metadata is loaded eagerly when the mount starts, but actual block data is loaded on demand - only when a file is read. This means you can mount one set or many sets simultaneously with a minimal memory footprint. The system never loads an entire disc image into memory; it reads only the blocks you actually access.
 
-### Step 1: Mount — Load Image Metadata
+### Step 1: Mount - Load Image Metadata
 
-When `nkds mount` starts, it calls `DescribeSetsWithImages()` to load image metadata from one or multiple sets. This loads image records — names, sizes, formats, and systems — and optionally pre-loads `filesystem.yaml` data so that folder navigation is available immediately.
+When `nkds mount` starts, it calls `DescribeSetsWithImages()` to load image metadata from one or multiple sets. This loads image records - names, sizes, formats, and systems - and optionally pre-loads `filesystem.yaml` data so that folder navigation is available immediately.
 
 No actual block data is read at this stage. Only the SQLite index databases are queried. For embedded sets (`shardSize=0`), the database is extracted to a temporary directory for reading.
 
-### Step 2: Image Open — Shared Resource Acquisition
+### Step 2: Image Open - Shared Resource Acquisition
 
 When a user opens (accesses) a specific image, the mount system acquires three shared resources from the `MountResourceManager`:
 
-1. **ImageReader** — loads all block offset locations for that image into an in-memory cache. The reader knows exactly where every block lives in the shard files, so subsequent reads are simple seeks rather than database lookups.
+1. **ImageReader** - loads all block offset locations for that image into an in-memory cache. The reader knows exactly where every block lives in the shard files, so subsequent reads are simple seeks rather than database lookups.
 
-2. **OffsetsManager** — a pre-built index of area records, offset records, and per-section segment maps for the image. This is constructed once (querying SQLite for areas and offsets, then building section/segment indexes) and cached for all subsequent file handles on the same image. Without this cache, every file open would repeat the same expensive SQLite queries and index construction — roughly 1 second per open for images with many areas and thousands of offset records (common with TmdAppFolder child images).
+2. **OffsetsManager** - a pre-built index of area records, offset records, and per-section segment maps for the image. This is constructed once (querying SQLite for areas and offsets, then building section/segment indexes) and cached for all subsequent file handles on the same image. Without this cache, every file open would repeat the same expensive SQLite queries and index construction - roughly 1 second per open for images with many areas and thousands of offset records (common with TmdAppFolder child images).
 
-3. **Buffer Cache** — a per-image pool of decompressed section buffers shared across all concurrent file handles reading the same image.
+3. **Buffer Cache** - a per-image pool of decompressed section buffers shared across all concurrent file handles reading the same image.
 
 All three resources use the same lifecycle pattern: reference-counted with a TTL grace period. Each resource is created on first access, shared across all concurrent file handles for that image, and only disposed after the last handle releases it *and* a configurable TTL expires without re-acquisition. This avoids expensive teardown/rebuild churn from filesystem drivers that rapidly open and close handles during normal browsing.
 
@@ -1057,23 +1057,23 @@ When a file within an image is read, the reader fetches only the blocks needed f
 
 - **2 MB** default buffer size (one section's worth of decompressed data)
 - Maximum **16** buffers per image
-- **LRU** (Least Recently Used) eviction — frequently accessed regions stay cached, rarely accessed regions are evicted
+- **LRU** (Least Recently Used) eviction - frequently accessed regions stay cached, rarely accessed regions are evicted
 
-Decompression buffers are reused across reads to minimize memory allocation churn. This means the system does not allocate and free memory for every block decompression — it recycles a pool of buffers instead.
+Decompression buffers are reused across reads to minimize memory allocation churn. This means the system does not allocate and free memory for every block decompression - it recycles a pool of buffers instead.
 
 Because the buffer cache is shared across all file handles for the same image, two applications reading different files from the same disc image benefit from each other's cached sections.
 
-### Step 4: Resource Lifecycle — Ref-Counting and TTL
+### Step 4: Resource Lifecycle - Ref-Counting and TTL
 
 All shared mount resources (readers, OffsetsManagers, buffer caches) follow the same lifecycle:
 
-1. **First access** — resource is created and cached with ref count = 1.
-2. **Additional handles** — ref count increments. No new construction occurs.
-3. **Handle close** — ref count decrements. While ref count > 0, the resource stays alive indefinitely.
-4. **Last handle closes** — ref count reaches zero. A TTL timer starts (default 30 seconds).
-5. **Re-opened before TTL** — timer is cancelled, ref count goes back up. No reconstruction cost.
-6. **TTL expires** — resource is disposed and removed from the cache. Next access will reconstruct it.
-7. **Shutdown** — all resources are immediately disposed regardless of ref count or TTL state. The OffsetsManager cache is cleared first, then buffer caches, then readers — ensuring no resource holds references to an already-disposed dependency.
+1. **First access** - resource is created and cached with ref count = 1.
+2. **Additional handles** - ref count increments. No new construction occurs.
+3. **Handle close** - ref count decrements. While ref count > 0, the resource stays alive indefinitely.
+4. **Last handle closes** - ref count reaches zero. A TTL timer starts (default 30 seconds).
+5. **Re-opened before TTL** - timer is cancelled, ref count goes back up. No reconstruction cost.
+6. **TTL expires** - resource is disposed and removed from the cache. Next access will reconstruct it.
+7. **Shutdown** - all resources are immediately disposed regardless of ref count or TTL state. The OffsetsManager cache is cleared first, then buffer caches, then readers - ensuring no resource holds references to an already-disposed dependency.
 
 This design means:
 - Rapid open/close cycles (common with FUSE readdir → open sequences) reuse cached resources with zero reconstruction cost.
@@ -1102,10 +1102,10 @@ graph LR
 
 ### Why This Matters
 
-- **Mounting thousands of images** uses only the memory needed for image metadata — not the images themselves.
+- **Mounting thousands of images** uses only the memory needed for image metadata - not the images themselves.
 - **Reading a single file** from a disc image touches only the blocks that contain that file.
-- **OffsetsManager cache** eliminates repeated SQLite queries — opening the same image 100 times queries the database only once.
-- **Buffer cache** serves repeated reads of the same region from memory — common with media players and emulators that re-read headers or small files frequently.
+- **OffsetsManager cache** eliminates repeated SQLite queries - opening the same image 100 times queries the database only once.
+- **Buffer cache** serves repeated reads of the same region from memory - common with media players and emulators that re-read headers or small files frequently.
 - **Shared resources** mean multiple concurrent file handles on the same image add negligible overhead beyond the first open.
 - **TTL grace period** prevents expensive teardown/rebuild cycles during normal filesystem browsing patterns.
 - **Multiple sets** can be mounted together with no additional overhead beyond their metadata.
@@ -1147,7 +1147,7 @@ system handler.
 
 ---
 
-## NKDS UI — Graphical Application
+## NKDS UI - Graphical Application
 
 `nkds-ui` is the graphical companion to the `nkds` command-line tool. It provides a visual interface for browsing, managing, and operating on DataStores and sets.
 
@@ -1226,22 +1226,22 @@ nkds-ui --action mount --set "D:\NKitData\wii.nkds"
 #### Adding Files to an Existing Set
 
 ```bash
-# Add one or more files — prompts for the target .nkds set
+# Add one or more files - prompts for the target .nkds set
 nkds-ui --action add --input "D:\ISOs\game.iso"
 nkds-ui --action add --input "D:\ISOs\game1.iso" --input "D:\ISOs\game2.iso"
 
-# Add a directory's contents — prompts for the target .nkds set
+# Add a directory's contents - prompts for the target .nkds set
 nkds-ui --action adddir --input "D:\MyFolder"
 ```
 
 #### Adding Files to a New Set
 
 ```bash
-# Add files to a new set — prompts for folder location and set name/options
+# Add files to a new set - prompts for folder location and set name/options
 nkds-ui --action addnew --input "D:\ISOs\game.iso"
 nkds-ui --action addnew --input "D:\ISOs\game1.iso" --input "D:\ISOs\game2.iso"
 
-# Add a directory to a new set — prompts for folder location and set name/options
+# Add a directory to a new set - prompts for folder location and set name/options
 nkds-ui --action adddirnew --input "D:\MyFolder"
 ```
 
@@ -1290,7 +1290,7 @@ shared across multiple titles) the deduplication ratio can be very high. Use `nk
 the actual shrink ratio.
 
 **Images were removed but disk space was not reclaimed**
-`nkds remove` only sets a soft-delete flag — the block data for removed images remains in the shard files. To permanently delete the data and reclaim space, run `nkds compact` on the set. Until you compact, the shard files will stay the same size.
+`nkds remove` only sets a soft-delete flag - the block data for removed images remains in the shard files. To permanently delete the data and reclaim space, run `nkds compact` on the set. Until you compact, the shard files will stay the same size.
 
 **Writes to an embedded set (shardSize=0) seem slow**
 Every write to an embedded set requires an extract-write-re-embed cycle: the binary index is

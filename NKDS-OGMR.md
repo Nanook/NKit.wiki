@@ -1,6 +1,6 @@
-> Store all regional variants, revisions, and language editions of each game together in a single dedicated NKDS set — maximising deduplication where it matters most.
+> Store all regional variants, revisions, and language editions of each game together in a single dedicated NKDS set - maximising deduplication where it matters most.
 
-> These OGMR lists could be maintained alongside meta-cataloguing sites such as Redump, No-Intro, and Tosec — providing a community-maintained grouping layer on top of existing dat files.
+> These OGMR lists could be maintained alongside meta-cataloguing sites such as Redump, No-Intro, and Tosec - providing a community-maintained grouping layer on top of existing dat files.
 
 Pre-built OGMR YAML files for 8 systems and the `dat_grouper.py` generation script are available in the [`OGMR` folder](https://github.com/Nanook/NKit/tree/main/OGMR) of the public repo.
 
@@ -8,17 +8,17 @@ Pre-built OGMR YAML files for 8 systems and the `dat_grouper.py` generation scri
 
 ## What is OGMR?
 
-OGMR (One Game, Many ROMs) is a storage strategy for NKDS where each game gets its own `.nkds` set file containing all of its variants. A single game may exist as 13+ separate entries in a Redump dat — different regions, languages, discs, revisions, demos, and localised titles all get their own line. In an OGMR collection, all of these live together in one compact set.
+OGMR (One Game, Many ROMs) is a storage strategy for NKDS where each game gets its own `.nkds` set file containing all of its variants. A single game may exist as 13+ separate entries in a Redump dat - different regions, languages, discs, revisions, demos, and localised titles all get their own line. In an OGMR collection, all of these live together in one compact set.
 
-This matters because regional variants of the same game share the vast majority of their data. The game engine, textures, models, audio, and system files are often identical — only region-specific text, voiceover, and metadata differ. By storing them together, NKDS deduplicates all that shared content, and the per-game set becomes extremely small relative to the total raw size.
+This matters because regional variants of the same game share the vast majority of their data. The game engine, textures, models, audio, and system files are often identical - only region-specific text, voiceover, and metadata differ. By storing them together, NKDS deduplicates all that shared content, and the per-game set becomes extremely small relative to the total raw size.
 
 ### Why per-game sets?
 
-- **Maximum deduplication** — Variants of the same game have the highest overlap (often 90%+)
-- **Portable** — Each `.nkds` file is self-contained and can be copied, backed up, or shared independently
-- **Mountable** — Mount a directory of OGMR sets and NKDS merges them into a unified view
-- **Manageable** — Add/remove games individually without touching the rest of your collection
-- **Embedded mode** — With shard size 0, each game is a single file (index + data combined)
+- **Maximum deduplication** - Variants of the same game have the highest overlap (often 90%+)
+- **Portable** - Each `.nkds` file is self-contained and can be copied, backed up, or shared independently
+- **Mountable** - Mount a directory of OGMR sets and NKDS merges them into a unified view
+- **Manageable** - Add/remove games individually without touching the rest of your collection
+- **Embedded mode** - With shard size 0, each game is a single file (index + data combined)
 
 ---
 
@@ -65,12 +65,12 @@ games:
 
 ### Key rules
 
-- **Masks are .NET regex patterns** — tested case-insensitively against input filenames (without directory path)
-- **First match wins** — game entries are evaluated in YAML order; once a file matches, evaluation stops
-- **Boundary lookahead** — The `(?= \(|\.iso|$)` at the end prevents `^Example Game` from matching `Example Game 2`. It ensures the base name is followed by ` (` (start of metadata), `.iso` (bare extension), or end of string.
-- **Multiple masks per game** — Covers foreign titles, regional name differences, and localised variants
-- **Tolerant of dat changes** — Because masks match on the base title rather than exact filenames, they remain valid through most dat name changes and adjustments (region tag edits, revision bumps, language additions). Only a title rename would require a mask update — and the validation step would catch it for attention.
-- **Set name from `name` field** — Filesystem-unsafe characters (`: ? * < > | " / \`) are replaced with `_`
+- **Masks are .NET regex patterns** - tested case-insensitively against input filenames (without directory path)
+- **First match wins** - game entries are evaluated in YAML order; once a file matches, evaluation stops
+- **Boundary lookahead** - The `(?= \(|\.iso|$)` at the end prevents `^Example Game` from matching `Example Game 2`. It ensures the base name is followed by ` (` (start of metadata), `.iso` (bare extension), or end of string.
+- **Multiple masks per game** - Covers foreign titles, regional name differences, and localised variants
+- **Tolerant of dat changes** - Because masks match on the base title rather than exact filenames, they remain valid through most dat name changes and adjustments (region tag edits, revision bumps, language additions). Only a title rename would require a mask update - and the validation step would catch it for attention.
+- **Set name from `name` field** - Filesystem-unsafe characters (`: ? * < > | " / \`) are replaced with `_`
 
 ---
 
@@ -86,14 +86,14 @@ Redump XML Datfile → dat_grouper.py → OGMR YAML (per platform)
 
 The script:
 
-1. **Parses the datfile** — reads every `<game name>` entry
-2. **Normalises titles** — strips parenthesized metadata (region, language, disc, revision), inverts articles ("Title, The" → "The Title"), applies subtitle formatting
-3. **Applies translations** — looks up foreign-language game titles in external YAML files to map them to their English canonical name (e.g., a Japanese title → its English equivalent)
-4. **Groups variants** — all entries that normalise to the same title are grouped together
-5. **Generates regex masks** — creates anchored patterns with boundary lookaheads for each group
-6. **Validates** — runs every mask against every entry in the dat to confirm zero false positives, zero missed items, zero orphans, and zero double-claims (each dat entry matched exactly once by exactly one game group)
+1. **Parses the datfile** - reads every `<game name>` entry
+2. **Normalises titles** - strips parenthesized metadata (region, language, disc, revision), inverts articles ("Title, The" → "The Title"), applies subtitle formatting
+3. **Applies translations** - looks up foreign-language game titles in external YAML files to map them to their English canonical name (e.g., a Japanese title → its English equivalent)
+4. **Groups variants** - all entries that normalise to the same title are grouped together
+5. **Generates regex masks** - creates anchored patterns with boundary lookaheads for each group
+6. **Validates** - runs every mask against every entry in the dat to confirm zero false positives, zero missed items, zero orphans, and zero double-claims (each dat entry matched exactly once by exactly one game group)
 
-The validation is built into `dat_grouper.py` itself — re-run the script at any time to verify that your masks still correctly cover every dat entry after edits or dat updates.
+The validation is built into `dat_grouper.py` itself - re-run the script at any time to verify that your masks still correctly cover every dat entry after edits or dat updates.
 
 ### Translation workflow
 
@@ -107,11 +107,11 @@ translations:
   'Alt Regional Name': Party Game
 ```
 
-A companion AI-suggestion tool (`review_fixer.py`) accelerates this by proposing matches based on word overlap and franchise patterns — but every suggestion requires human verification. Sequels, spin-offs, and similarly-named but different games all need manual judgment.
+A companion AI-suggestion tool (`review_fixer.py`) accelerates this by proposing matches based on word overlap and franchise patterns - but every suggestion requires human verification. Sequels, spin-offs, and similarly-named but different games all need manual judgment.
 
 ### Maintenance
 
-The initial draft of these mask files was time-consuming to create, involving automated grouping followed by extensive manual testing and verification across thousands of entries. Going forward, the intention is that they would be fine-tuned and manually maintained where groupings are not 100% correct — adjusting masks when titles are renamed, new entries appear, or edge cases are discovered.
+The initial draft of these mask files was time-consuming to create, involving automated grouping followed by extensive manual testing and verification across thousands of entries. Going forward, the intention is that they would be fine-tuned and manually maintained where groupings are not 100% correct - adjusting masks when titles are renamed, new entries appear, or edge cases are discovered.
 
 ---
 
@@ -130,11 +130,11 @@ Pre-built OGMR YAML files are available for the following systems, generated fro
 | Xbox | 2,678 | 1,295 | 230 |
 | Xbox 360 | 3,686 | 1,800 | 315 |
 
-*Translations refers to translated game titles — foreign-language title variants mapped to their canonical English name (not language ports of the game itself).*
+*Translations refers to translated game titles - foreign-language title variants mapped to their canonical English name (not language ports of the game itself).*
 
 **All pass with zero orphans, zero false positives, zero missed items.**
 
-For example: 3,779 Wii dat entries collapse to 1,774 unique games — meaning each game has an average of ~2.1 regional/revision variants. Some popular titles have far more (10+ variants across regions, discs, revisions, and demos).
+For example: 3,779 Wii dat entries collapse to 1,774 unique games - meaning each game has an average of ~2.1 regional/revision variants. Some popular titles have far more (10+ variants across regions, discs, revisions, and demos).
 
 ---
 
@@ -168,7 +168,7 @@ When you point `--datastore` at a directory of per-game `.nkds` files, NKDS merg
 nkds mount --datastore D:\NKitData\Wii --mount W:\
 ```
 
-Your emulator sees a flat collection of ISOs grouped by system — it doesn't know or care that each game is stored in its own deduplicated set.
+Your emulator sees a flat collection of ISOs grouped by system - it doesn't know or care that each game is stored in its own deduplicated set.
 
 ---
 
@@ -183,7 +183,7 @@ This means:
 - Each per-game set contains only truly unique game data
 - During reads/mounts, blocks are resolved transparently from both the game set and the aux store
 
-Aux store routing happens automatically if the naming convention is followed — no extra flags needed.
+Aux store routing happens automatically if the naming convention is followed - no extra flags needed.
 
 ---
 
@@ -199,6 +199,6 @@ After an `ogmr` import completes, any input files that didn't match any mask in 
 
 ## Related
 
-- [NKDS](NKDS) — Full DataStore documentation
-- [NKDS Cheat Sheet](NKDS-CLI-Cheat-Sheet) — CLI examples including OGMR
-- [Processing Tasks](NKit-Processing-Tasks) — Dedupe task details
+- [NKDS](NKDS) - Full DataStore documentation
+- [NKDS Cheat Sheet](NKDS-CLI-Cheat-Sheet) - CLI examples including OGMR
+- [Processing Tasks](NKit-Processing-Tasks) - Dedupe task details
