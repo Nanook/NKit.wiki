@@ -51,13 +51,18 @@ WBFS and CISO support both lossless and lossy (scrubbed) modes. NKit is the firs
 
 | Read | Write To |
 |------|----------|
-| WUD / ISO | WUD (Expand), WUX, apptmd, WUA, Loadiine |
+| WUD / ISO | WUX, apptmd, WUA, Loadiine |
 | WUX | WUD (Expand), WUX, apptmd, WUA, Loadiine |
 | CDN / APP / tmd folder | apptmd |
 | WUA (ZArchive) | apptmd, Loadiine, WUA |
 | Loadiine folder | apptmd, WUA, Loadiine |
 
-When converting to ISO (WUD), NKit uses the Expand task. CDN/APP sources can only convert to APP. WUA and Loadiine are lossy formats — the decrypted content is re-encrypted with a synthetic key, so the output is not byte-identical to the original disc. WUA ↔ Loadiine conversion is also supported.
+**Conversion direction rules:**
+- **Single-file → single-file** (WUD/WUX ↔ WUD/WUX): bidirectional
+- **Single-file → index** (WUD/WUX → APP/WUA/Loadiine): one way only — decrypted index-based formats cannot convert back to a single encrypted disc image
+- **Index ↔ index** (APP/WUA/Loadiine ↔ APP/WUA/Loadiine): bidirectional between all index-based formats
+
+When converting to ISO (WUD), NKit uses the Expand task. CDN/APP sources can only convert to APP. WUA and Loadiine are lossy formats — the decrypted content is re-encrypted with a synthetic key, so the output is not byte-identical to the original disc.
 
 ### Dreamcast
 

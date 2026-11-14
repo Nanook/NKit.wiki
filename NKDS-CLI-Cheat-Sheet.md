@@ -236,9 +236,19 @@ nkds rm --datastore D:\NKitData\wii.nkds --mask "Example Shovelware (USA).iso"
 
 nkds restore --datastore D:\NKitData\wii.nkds --mask "Accidentally Removed*"
 
+# Fast compact (default) — index-only, shard files never touched, completes in seconds
 nkds compact --datastore D:\NKitData\wii.nkds
+
+# Full compact — rewrites shards, permanently reclaims disk space (irreversible)
+nkds compact --datastore D:\NKitData\wii.nkds --full
+
 nkds cp --datastore D:\NKitData\wii.nkds
+nkds cp --datastore D:\NKitData\wii.nkds --full
 ```
+
+> **Fast vs Full compact:**
+> - **Fast compact** (default): Rebuilds the index, removes soft-deleted images from the block map, resets delta chain to zero. Shard files are never touched. Completes in seconds. Safe and reversible (data still exists in shards until full compact).
+> - **Full compact** (`--full`): Rewrites shard files to remove orphaned blocks. Permanently deletes data for removed images. Takes minutes on large collections. **Irreversible.**
 
 > **Best practice:** When replacing a bad dump with a good dump, don't compact in between:
 > 1. `nkds remove` the bad dump

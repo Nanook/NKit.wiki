@@ -41,19 +41,19 @@ For the technical detail behind these protections, see [NKDS Storage Model](NKDS
 
 ### `nkds compact`
 
-- **This is the only operation that permanently deletes data**
-- Removes block data for images that have been soft-deleted
-- Rebuilds shards using only the live (non-deleted) block data
-- Writes to temp files first, validates them, then atomically replaces the originals
+- **Two modes:** fast compact (default) and full compact (`--full`)
+- **Fast compact** (default): Rebuilds the index only — shard files are never touched. Removes soft-deleted images from the block map and resets the delta chain. Completes in seconds. Data still exists in shards until full compact.
+- **Full compact** (`--full`): Rewrites shard files to remove orphaned blocks. **This permanently deletes data** for images that have been soft-deleted.
+- Both modes write to temp files first, validate them, then atomically replace the originals
 - Only runs if you explicitly call it — it never runs automatically
 
 **Best practice for replacing a bad dump:**
 ```
 nkds remove  (soft-delete the old image)
 nkds add     (add the new image — it will deduplicate against the old blocks)
-nkds compact (now safe to reclaim the space)
+nkds compact (fast compact removes from index; blocks still in shards for dedup)
 ```
-Do not compact between remove and add — the new image will deduplicate better if the old blocks are still present.
+Do not run `compact --full` between remove and add — the new image will deduplicate better if the old blocks are still present in the shards.
 
 ### `nkds verify`
 
@@ -72,13 +72,15 @@ Do not compact between remove and add — the new image will deduplicate better 
 
 ## Crash Safety
 
-NKDS uses three layers of protection against power loss or crashes:
+NKDS uses multiple layers of protection against power loss or crashes:
 
 **1. Append-only writes.** New block data is always appended to the end of the shard. Existing data is never overwritten. A crash mid-write leaves the previously committed data intact.
 
 **2. Dual-header atomic commit.** The index header is written twice — secondary first, primary last. If a crash happens between the two writes, the secondary (which was fully written) is used as authoritative. The primary is the commit point; the secondary is the fallback.
 
-**3. Temp-file compaction with promote-or-delete recovery.** Compaction writes to `.nkds.tmp` files first. On recovery (next time you access the set), NKDS checks the committed index to decide whether the compaction reached its commit point — if yes, the temp files are promoted (renamed over the originals); if no, they are deleted and the originals are used. There is no ambiguous state.
+**3. Temp-file compaction with promote-or-delete recovery.** Both fast and full compaction write to temporary files first. On recovery (next time you access the set), NKDS checks the committed index to decide whether the compaction reached its commit point — if yes, the temp files are promoted (renamed over the originals); if no, they are deleted and the originals are used. There is no ambiguous state.
+
+**4. Sequential shard compaction with progress tracking (v3.2+).** Full compaction now processes one shard at a time with a human-readable progress file tracking state. This limits peak extra disk space to one shard (instead of potentially doubling disk usage), and provides explicit, auditable recovery state. If a crash occurs mid-compaction, the progress file tells NKDS exactly which shards completed and which need to be reprocessed.
 
 ---
 

@@ -100,34 +100,67 @@ If a crash happens between steps 2 and 3: the primary is stale, the secondary is
 
 ## Compaction
 
-Compaction reclaims the space used by removed images. It is the only operation that permanently deletes data.
+NKDS has two compaction modes:
 
-### What compaction does
+### Fast Compact (default)
+
+Fast compact rebuilds the index only — shard files are never touched. It:
+
+1. Removes soft-deleted images from the directory and block map
+2. Resets the delta chain to zero (improves startup performance)
+3. Writes to a temp file, validates, then atomically replaces the original index
+
+Fast compact completes in seconds regardless of collection size. The orphaned blocks (blocks only referenced by removed images) remain in the shards until you run full compact. This is intentional — it allows deduplication to continue working against recently removed content.
+
+### Full Compact (`--full`)
+
+Full compact rewrites shard files to reclaim disk space. **This is the only operation that permanently deletes data.**
+
+#### What full compaction does
 
 1. Identifies all blocks referenced only by removed images (blocks still needed by live images are kept)
-2. Builds a new shard set containing only the live blocks, written to temporary files (`.nkds.tmp`)
-3. Validates the new temporary files before touching the originals
-4. Commits the new block index (atomic, using the dual-header protocol above)
-5. **Only after the index is committed** — atomically renames the temp shards over the originals
+2. Processes shards **one at a time** (sequential compaction) — each shard is written to a temp file, validated, committed, then replaced before moving to the next
+3. A human-readable progress file tracks which shards are complete
+4. Peak extra disk space: **one shard** (not the entire set)
 
-### What compaction does NOT do
+#### What full compaction does NOT do
 
 - It does not touch images that have not been removed — their data is preserved exactly
-- It does not run automatically — you must explicitly call `nkds compact`
-- It does not proceed if the temp file validation fails — if something went wrong building the new shard, the originals are left untouched
+- It does not run automatically — you must explicitly call `nkds compact --full`
+- It does not proceed if temp file validation fails — if something went wrong building the new shard, the originals are left untouched
 
 ### Crash safety during compaction
 
-If a crash occurs during compaction, NKDS uses a **promote-or-delete** recovery on the next open:
+**Fast compact:** Uses the same temp-file + promote-or-delete recovery as any index write. A crash mid-fast-compact leaves the original index intact.
 
-- Temp shard files exist **and** the committed index expects the compacted sizes → compaction reached its commit point → the temp files are **promoted** (renamed over originals)
-- Temp shard files exist **but** the index still describes the pre-compaction sizes → compaction never committed → the temp files are **deleted**; the originals are used as-is
+**Full compact:** Uses sequential shard compaction with a progress file:
 
-The committed index is the single source of truth. One of those two outcomes always applies — there is no ambiguous state.
+```
+{set}.nkds.compact.progress   ← human-readable text file tracking state
+```
+
+The progress file records:
+- Which shards need compaction
+- Which shards are fully complete
+- Which shard (if any) is currently being processed
+
+On recovery, NKDS reads the progress file and:
+
+- **Completed shards:** Already done, nothing to do
+- **Current shard with temp file + committed index:** Compaction reached commit point → temp file is promoted
+- **Current shard with temp file but uncommitted index:** Compaction never committed → temp file is deleted, shard will be reprocessed
+- **Shards not yet started:** Will be processed when compaction resumes
+
+This sequential approach (introduced in v3.2) provides:
+- **Lower disk space:** Peak extra space is one shard, not the entire set
+- **Explicit recovery state:** The progress file is human-readable — you can see exactly what happened
+- **Partial progress preserved:** A crash doesn't lose work already committed
 
 ### History and current status
 
-Earlier versions of NKDS had a compaction bug that could lose data under specific conditions. **This was fixed in v3.0.0.** The fix introduced the validate-before-replace step (the temp shard is opened and validated before it replaces the original) and the promote-or-delete recovery protocol. Both are now covered by automated tests.
+Earlier versions of NKDS had a compaction bug that could lose data under specific conditions. **This was fixed in v3.0.0.** The fix introduced the validate-before-replace step and the promote-or-delete recovery protocol.
+
+**v3.2.0** introduced sequential shard compaction with progress tracking, further improving crash safety and reducing disk space requirements during compaction.
 
 If you used NKDS before v3.0.0 and ran compaction, it is worth re-verifying your sets with `nkds verify`. For collections that were only added to (no compaction), the data is intact — the compaction bug only affected the space-reclaim path.
 

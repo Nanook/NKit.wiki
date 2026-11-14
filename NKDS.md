@@ -151,9 +151,11 @@ NKDS uses a non-destructive deletion workflow:
 
 1. **Remove** — Flags images as deleted. Data remains in shards. Images disappear from list/mount.
 2. **Restore** — Reverses a remove (only before compact).
-3. **Compact** — Permanently deletes block data for removed images and reclaims space.
+3. **Compact** — Two modes:
+   - **Fast compact** (default): Rebuilds the index only. Shard files never touched. Completes in seconds. Orphaned blocks remain until full compact.
+   - **Full compact** (`--full`): Rewrites shards to permanently delete block data for removed images and reclaim disk space.
 
-💡 **Best practice:** If replacing a bad dump with a good dump, don't compact in between. The new dump will deduplicate against the still-present blocks from the old dump. Remove → Add → Compact.
+💡 **Best practice:** If replacing a bad dump with a good dump, use fast compact (or no compact) between remove and add. The new dump will deduplicate against the still-present blocks from the old dump. Remove → Add → Fast Compact → (optionally Full Compact later).
 
 ---
 
@@ -161,10 +163,11 @@ NKDS uses a non-destructive deletion workflow:
 
 - Dual-header atomic commit protocol
 - Append-only semantics (no in-place modification)
-- Copy-on-write for shard compaction
+- Sequential shard compaction with progress tracking (v3.2+) — processes one shard at a time with explicit recovery state
+- Copy-on-write for shard compaction with temp file validation before replacement
 - Automatic recovery from interrupted operations
 
-If power is lost mid-write, the set recovers automatically on next access.
+If power is lost mid-write, the set recovers automatically on next access. Full compaction now uses a human-readable progress file to track state, ensuring interrupted compaction can be safely resumed or recovered.
 
 ---
 

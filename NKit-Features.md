@@ -63,7 +63,7 @@ The following features are currently supported.
 - TmdApp folder source processing (multi-TMD)
 - WUA — lossless ZArchive container (code/content/meta + title.tik/tmd/cert)
 - Loadiine — decrypted folder layout (code/content/meta, no encryption)
-- Convert between all WiiU formats including WUA ↔ Loadiine ↔ AppTmd
+- Convert between all WiiU formats. Single-file (WUD/WUX) can convert to any format; index-based (WUA/Loadiine/APP) convert between each other but not back to a single-file encrypted disc image
 - File system support
 - NKit Scan Output
 - Process from archives without temp file or caching WUD / WUX / WUA

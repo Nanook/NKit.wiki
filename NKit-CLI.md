@@ -220,6 +220,34 @@ nkit -task scan -- -weirdly-named-file.iso another.rvz
 
 ---
 
+## Progress Display
+
+When processing images, NKit shows a live progress line with throughput for each of the three pipeline stages:
+
+```
+Dedupe [1/2]: .1.2.3.4.5  ~ 0m 12s  In:124MiB/s  Proc:98MiB/s  Out:87MiB/s
+```
+
+### What In / Proc / Out mean
+
+| Stage | What runs here | Threading |
+|-------|---------------|-----------|
+| **In** | Reading and decoding the source image (format detection, container decode, raw sector reads) | Serial |
+| **Proc** | CPU-heavy work per section — Wii/WiiU decryption and hash validation/creation, PS3 de/encryption, junk generation, CRC/XXHash computation | **Parallel** (auto-scaling) |
+| **Out** | Writing the output format in guaranteed section order — final CRC, output format encoding, file writes. Some formats such as RVZ compress blocks in parallel within this stage | Serial (ordered) |
+
+### Why the numbers fluctuate
+
+The throughput in each stage is not constant. Processing is not uniform across a disc — some sections require significantly more work than others (encrypted partitions, dense data areas, sections with large gaps). The numbers reflect actual throughput at that moment, so they rise and fall as the pipeline moves through different disc regions.
+
+### The parallel stage
+
+**Proc** auto-scales its worker count based on throughput feedback (hill-climbing). Currently the parallel work covers cryptographic operations and hash computation. Block compression for output formats like RVZ is performed in the Out stage rather than in parallel — this is a known planned improvement. Moving compression into the parallel stage requires tracking processed block checksums to know which blocks to compress and which to skip, and that work is deferred until the core is more stable.
+
+If you see **Out** as the bottleneck (much lower than In and Proc), you are likely writing a compressed output format (RVZ, CSO) where compression is the limiting factor.
+
+---
+
 ## Exit Codes
 
 | Code | Meaning |

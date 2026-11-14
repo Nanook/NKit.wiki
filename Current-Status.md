@@ -2,7 +2,47 @@
 
 ---
 
-## Latest Release — v3.2.0
+## Latest Release — v3.2.2
+
+### Bug Fixes in v3.2.2
+
+- **CHD damaged hunk crash** — NKit no longer crashes on CHD files containing a damaged or unreadable hunk
+- **RVZ conversion thread leak** — `CircularSequenceQueue` threads were never disposed, causing ~17 leaked threads per image in batch processing. Fixed by disposing the queue on completion
+- **NKDS CD sector typing — Mode 1 areas** — sectors in Mode 1 tracks with mode byte `0x02` by coincidence (Sega CD coverdiscs, some Datel discs) were misclassified as Mode 2, causing 8 bytes per sector to return as zeros on export
+- **NKDS Wii formatter null dereference** — latent null dereference in the Other-area item selection predicate; no current input triggered it but scan-file reconstruction would crash
+- **NKDS expand — CSO-stored images** — PS2 DVD ISOs stored as CSO (the system default) could not be exported; routing now also matches `cso`, `cso2`, and `zso`
+- **NKDS expand — non-standard CUE+BIN** — Datel/Action Replay discs that place hidden data beyond the last declared CUE track crashed on export with `IndexOutOfRangeException`; the extra data is now preserved losslessly
+- **NKDS exit codes** — `nkds add` and `nkds export` returned exit 0 on `VerifyFailed`; error detection now covers both `ErrorMsg` and `VerifyResult`, matching `nkds verify` behaviour
+- **NKDS stats — image count always zero** — `nkds stats`/`nkds sets` always displayed `Images: 0` and `Total Size: 0 B` regardless of set contents; display-only defect, all image records were intact
+
+---
+
+## v3.2.1
+
+### New Features in v3.2.1
+
+- **NKDS Fast compact** (`CompactSetFast`) — index-only compaction that rebuilds the block index delta chain without touching shard files. Runs in seconds; exposed in the CLI, interactive CLI, and UI
+- **NKDS Sequential shard compaction** — full compact now processes one shard at a time with a `.compact.progress` file so an interrupted compact can resume. Peak disk space is bounded to roughly 2× one shard
+- **NKDS Compact: large block index support** — new `LargeByteArray` removes the 2 GiB hard limit that caused OOM failures on dense block indexes
+- **NKDS UI improvements** — pending CRC display, `AlreadyExists` filter in dat checker, rename lock during dat verification
+- **NKit UI** — version tooltip on the logo
+
+### Bug Fixes in v3.2.1
+
+- **7z archive read corruption** — GrindCore 0.10.0 fixes an out-of-bounds read in the native Brotli/7z path that caused silent data corruption
+- **GC/Wii NKDS zero-fill gap storage** — zero-fill gaps (`FillByte=0x00`) were reconstructed as NJunk instead of zeros. Affects Datel discs (Action Replay, FreeLoader) and Cube CD coverdiscs — compact and re-add to repair any existing entries
+- **Dat name parsing for multi-part images** — game name now read from the correct attribute, fixing mismatches for multi-part dat entries
+- **Linux/macOS config fixes** — system mode config path resolution and first-run setup corrected
+
+### Changed in v3.2.1
+
+- **WiiU default format** — changed from `wux/app` to `wux/wua`
+- **NKit UI** — WiiU format labels updated: "TMD" → "APP", added "WUA" and "Loadiine"
+- **Dependencies** — Avalonia 12.1.5, GrindCore 0.10.0, xunit 4.0.2
+
+---
+
+## v3.2.0
 
 ### New Features in v3.2.0
 
@@ -28,7 +68,7 @@
 
 ### New Features in v3.1.0
 
-- **WiiU WUA support** — reads and writes WUA (`.wua`) ZArchive images. Convert WUD/WUX to WUA, or WUA back to WUD/WUX/AppTmd. WUA is a compressed ZArchive container storing decrypted WiiU content in `code/content/meta` layout
+- **WiiU WUA support** — reads and writes WUA (`.wua`) ZArchive images. Convert WUD/WUX/ISO to WUA or other index-based formats. WUA is a compressed ZArchive container storing decrypted WiiU content in `code/content/meta` layout
 - **WiiU Loadiine support** — reads Loadiine folder sources (decrypted `code/content/meta` directory tree) and converts to WUA, AppTmd or other WiiU formats
 - **WUA ↔ Loadiine conversion** — bidirectional conversion between WUA and Loadiine formats
 - **WUA/Loadiine → AppTmd conversion** — converts decrypted WUA or Loadiine content to installable NUS AppTmd packages (verified working on hardware)

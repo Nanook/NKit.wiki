@@ -27,7 +27,7 @@ nkds /data/nkit/wii.nkds
 | `list` | `ls` | List stored images |
 | `remove` | `rm` | Soft-delete images (data preserved until compact) |
 | `restore` | — | Restore previously soft-deleted images |
-| `compact` | `cp` | Permanently delete removed image data and reclaim space |
+| `compact` | `cp` | Fast-compact the index (default) or full-compact shards (`--full`) |
 | `rollback` | — | Revert a set to a previous image state |
 | `verify` | `vfy` | Verify stored image integrity |
 | `export` | — | Export images (expand or convert to any format) |
@@ -82,6 +82,7 @@ Your emulator sees regular ISOs. No extraction needed.
 | `--config, -cfg` | Path to an NKit YAML config file |
 | `--recursive, -r` | Scan input folders recursively (add, ogmr) |
 | `--no-archives` | Skip scanning inside archives (add, ogmr) |
+| `--full` | Shard compaction (compact command) — permanently reclaims disk space |
 | `--shard-size, -ss` | Max shard file size for new sets (default 50 GiB, `0` = embedded) |
 | `--block-size, -bs` | Deduplication block size for new sets (default 64 KiB) |
 
@@ -139,3 +140,18 @@ Shard and block sizes accept these suffixes (case-insensitive):
 | `TiB`, `TB` | Terabytes |
 
 Examples: `50GiB`, `10GB`, `64KiB`, `0` (embedded mode)
+
+---
+
+## Exit Codes
+
+| Code | Meaning |
+|------|---------|
+| 0 | Completed successfully |
+| 1 | Completed with one or more failed operations (VerifyFailed, import/export error, or unhandled exception) |
+| 2 | Command line parse error (unknown command, missing required option) |
+
+**Scripting notes:**
+- Exit code 1 covers all failure cases — a `VerifyFailed` on `nkds add` or `nkds export`, an exception during processing, or any image that could not be imported/exported
+- Interactive mode cancellation (user pressed Cancel) returns 0
+- For robust scripting, check the console output as well as the exit code — the specific failure reason is always printed before exit
