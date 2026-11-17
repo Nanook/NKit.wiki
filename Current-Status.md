@@ -6,14 +6,20 @@
 
 ### Bug Fixes in v3.2.2
 
+- **GC NKit ISO read corruption** - Some discs decoded incorrectly when the relocated-DOL path fired against a junk-encoded FST file at the same compact-source position, corrupting the decoded layout
+- **Pipeline hang on slow or network-backed storage** - `async Task.Run` pipeline stages blocked thread-pool threads under DataStore lock contention, stalling indefinitely. All stages now use dedicated `LongRunning` threads with `BlockingCollection<T>` queues
+- **Pipeline hang - GC compaction inlining** - Background GC compaction could prevent `completed.CompleteAdding()` from firing by inlining a continuation on a GC worker thread
+- **NKDS add hang before verify** - `BlockWriter.InsertBlockWithCompression` had no cancellation token on its semaphore wait, blocking indefinitely if all slots were occupied on cancellation
+- **Linux system install - config and persistence** - Config writability guard was missing; settings not persisted correctly; CSD title not updating after save
+- **macOS NKDS bundle** - Bundle named `NkdsUi.app` instead of `NKDS.app`; `nkds-ui.yaml` missing from macOS packages; zip folder layer incorrect
 - **CHD damaged hunk crash** - NKit no longer crashes on CHD files containing a damaged or unreadable hunk
-- **RVZ conversion thread leak** - `CircularSequenceQueue` threads were never disposed, causing ~17 leaked threads per image in batch processing. Fixed by disposing the queue on completion
-- **NKDS CD sector typing - Mode 1 areas** - sectors in Mode 1 tracks with mode byte `0x02` by coincidence (Sega CD coverdiscs, some Datel discs) were misclassified as Mode 2, causing 8 bytes per sector to return as zeros on export
-- **NKDS Wii formatter null dereference** - latent null dereference in the Other-area item selection predicate; no current input triggered it but scan-file reconstruction would crash
-- **NKDS expand - CSO-stored images** - PS2 DVD ISOs stored as CSO (the system default) could not be exported; routing now also matches `cso`, `cso2`, and `zso`
-- **NKDS expand - non-standard CUE+BIN** - Datel/Action Replay discs that place hidden data beyond the last declared CUE track crashed on export with `IndexOutOfRangeException`; the extra data is now preserved losslessly
-- **NKDS exit codes** - `nkds add` and `nkds export` returned exit 0 on `VerifyFailed`; error detection now covers both `ErrorMsg` and `VerifyResult`, matching `nkds verify` behaviour
-- **NKDS stats - image count always zero** - `nkds stats`/`nkds sets` always displayed `Images: 0` and `Total Size: 0 B` regardless of set contents; display-only defect, all image records were intact
+- **RVZ conversion thread leak** - `CircularSequenceQueue` threads were never disposed, causing ~17 leaked threads per image in batch processing
+- **NKDS CD sector typing - Mode 1 areas** - Sectors in Mode 1 tracks with a coincidental `0x02` mode byte were misclassified as Mode 2, causing 8 bytes per sector to return as zeros on export
+- **NKDS Wii formatter null dereference** - Latent null dereference in the Other-area item selection predicate; no current input triggered it but scan-file reconstruction would crash
+- **NKDS expand - CSO-stored images** - PS2 DVD ISOs stored as CSO could not be exported; routing now also matches `cso`, `cso2`, and `zso`
+- **NKDS expand - non-standard CUE+BIN** - Discs with data beyond the last declared CUE track crashed on export with `IndexOutOfRangeException`; extra data is now preserved losslessly
+- **NKDS exit codes** - `nkds add` and `nkds export` returned exit 0 on `VerifyFailed`; error detection now matches `nkds verify` behaviour
+- **NKDS stats - image count always zero** - `nkds stats`/`nkds sets` always showed `Images: 0` and `Total Size: 0 B`; display-only defect, all image records were intact
 
 ---
 
