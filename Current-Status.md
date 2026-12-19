@@ -2,7 +2,50 @@
 
 ---
 
-## Latest Release - v3.2.2
+## Latest Release - v3.2.5
+
+### Fixed in v3.2.5
+
+- **CUE+BIN ISO9660 - path table in later section** - Discs where the path table spans multiple BIN sections (e.g. PalmOS) reported `FFFFFFFFFFFFFFFF` directory sizes, causing all files to be misread. NKit now pre-registers the root directory before the path table section is encountered so the FST cursor is seeded correctly
+- **CUE+BIN ISO9660 - multi-area raw sector framing** - Multi-area CUE+BIN images (e.g. CDTV discs combining a data track with audio tracks) stored and reconstructed data from the wrong disc offset. The BufferStream cursor is now explicitly reset at each area boundary, so every section reads from the correct physical position regardless of how much look-ahead the previous section consumed
+- **NKDS - duplicate image verify** - When an image was detected as a duplicate and rolled back (already in the DataStore), the verify step reported VerifyFailed even though the CRC was correct. The verify step is now correctly wired for the duplicate-rollback path; `ImageAlreadyExists` behaviour in the UI is unchanged
+- **Exit code 0 for missing input** - `nkit <task> --in nonexistent.iso` and `nkds add nonexistent.zip` both returned exit 0 when no matching files were found; both now return exit 1
+
+---
+
+## v3.2.4
+
+### Fixed in v3.2.4
+
+- **UI - startup crash on Windows** - Tray icon asset URI used a hardcoded assembly name that did not match the actual output name; URI is now derived from the assembly at runtime
+- **UI - blank window title in taskbar** - The taskbar button for NKit.UI and NKDS.UI showed no title; fixed via a `WindowDrawnDecorations` title style
+- **NKDS add hang at ~49%** - `BinaryTransaction.CommitAsync` blocked indefinitely on shard flush; commit path is now fully async with cancellation token threading and a 60-second watchdog on dispose
+- **WiiU CDN images - missing extension** - `.cdn` files were stored with no extension, making them unrecognisable in the DataStore after a dedupe round-trip
+- **PSP Go / Dreamcast UDF crash** - UDF discs containing a descriptor with `TagId=0` caused a `NullReferenceException` in `FstIsoUdf.processFileSet`
+- **WiiU CDN export routing** - Exporting a CDN image failed with "Task: [Convert] not supported for [WiiU:TmdApp] => [cdn]"
+- **Storage Analysis - negative saved space** - Lossless ISO9660 sets displayed a negative "Saved Space" value; replaced with an amber "Block Overhead" label
+- **UI - Windows Update restart crash** - Closing the main window during OS shutdown threw `InvalidOperationException`; `TryShutdown` is now wrapped in a try-catch
+- **NKDS UI - Create Set dialog crash on Linux** - `MinHeight = Height` threw when `Height` was `NaN` on Linux
+- **NKDS UI - tray icon crash on Linux exit** - Tray icon is now Windows-only
+- **NKDS UI - Create Set folder path truncated on Linux** - Path limit raised to 4096
+- **NKDS UI - hash columns not monospace** - CRC32 and XxHash64 columns now use a monospace font
+- **NKDS UI - mount error contrast** - Mount error message background contrast increased
+- **NKDS UI - elapsed timer overflow** - Timer display wrapped at 24 hours during long batch runs
+
+### Changed in v3.2.4
+
+- **Avalonia upgraded to 12.2.1** - includes X11 software rendering on Linux to prevent post-dialog window freezes
+- **Forward-only file I/O** - `FileOptions.SequentialScan` applied to source image reads, shard writes, and output writes
+
+---
+
+## v3.2.3 ⚠️ Yanked
+
+> Both UIs fail to start on Windows due to a tray icon asset URI bug. Use v3.2.4.
+
+---
+
+## v3.2.2
 
 ### Bug Fixes in v3.2.2
 
